@@ -1,0 +1,2075 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HAI Heidag — 17 april 2026</title>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;700&display=swap" rel="stylesheet">
+<link href="https://api.fontshare.com/v2/css?f[]=clash-display@600,700&f[]=satoshi@400,500,700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --red: #E8230E;
+    --black: #0A0A0A;
+    --white: #FFFFFF;
+    --gray: #F5F5F5;
+    --gray-dark: #888;
+    --font-headline: 'Clash Display', 'Arial Black', sans-serif;
+    --font-sub: 'Archivo', sans-serif;
+    --font-body: 'Satoshi', 'Archivo', sans-serif;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--black);
+    overflow: hidden;
+    font-family: var(--font-body);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .deck {
+    width: 100vw;
+    height: 100vh;
+    position: relative;
+  }
+
+  .slide {
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 80px 100px;
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.5s ease, transform 0.5s ease;
+    pointer-events: none;
+    overflow: hidden;
+  }
+
+  .slide.active {
+    opacity: 1;
+    transform: translateY(0);
+    pointer-events: auto;
+  }
+
+  .slide.bg-white { background: var(--white); color: var(--black); }
+  .slide.bg-black { background: var(--black); color: var(--white); }
+  .slide.bg-red { background: var(--red); color: var(--white); }
+  .slide.bg-gray { background: var(--gray); color: var(--black); }
+
+  /* Typography */
+  .headline {
+    font-family: var(--font-headline);
+    font-weight: 700;
+    font-size: 4.5rem;
+    line-height: 1.05;
+    text-transform: uppercase;
+    letter-spacing: -0.02em;
+  }
+
+  .headline-large {
+    font-family: var(--font-headline);
+    font-weight: 700;
+    font-size: 7rem;
+    line-height: 0.95;
+    text-transform: uppercase;
+    letter-spacing: -0.03em;
+  }
+
+  .subheading {
+    font-family: var(--font-sub);
+    font-weight: 600;
+    font-size: 1.3rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    margin-bottom: 12px;
+  }
+
+  .body {
+    font-family: var(--font-body);
+    font-weight: 400;
+    font-size: 1.15rem;
+    line-height: 1.7;
+  }
+
+  .label {
+    font-family: var(--font-sub);
+    font-weight: 600;
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    opacity: 0.5;
+  }
+
+  /* Slide counter */
+  .slide-counter {
+    position: fixed;
+    bottom: 30px;
+    right: 40px;
+    font-family: var(--font-sub);
+    font-weight: 600;
+    font-size: 0.8rem;
+    letter-spacing: 0.1em;
+    z-index: 100;
+    color: inherit;
+    mix-blend-mode: difference;
+    color: white;
+  }
+
+  /* Confidential tag */
+  .confidential {
+    position: fixed;
+    bottom: 30px;
+    left: 40px;
+    font-family: var(--font-sub);
+    font-weight: 600;
+    font-size: 0.7rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    z-index: 100;
+    mix-blend-mode: difference;
+    color: white;
+    opacity: 0.4;
+  }
+
+  /* Data table */
+  .data-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 20px 0;
+    font-family: var(--font-body);
+  }
+
+  .data-table th {
+    font-family: var(--font-sub);
+    font-weight: 600;
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    padding: 14px 16px;
+    text-align: left;
+    border-bottom: 2px solid currentColor;
+    opacity: 0.5;
+  }
+
+  .data-table th.right, .data-table td.right { text-align: right; }
+
+  .data-table td {
+    padding: 12px 16px;
+    font-size: 1rem;
+    font-weight: 500;
+    border-bottom: 1px solid rgba(128,128,128,0.15);
+  }
+
+  .data-table tr:last-child td { border-bottom: none; }
+
+  .data-table .total td {
+    font-weight: 700;
+    border-top: 2px solid currentColor;
+    border-bottom: none;
+    padding-top: 14px;
+  }
+
+  .data-table .highlight td {
+    color: var(--red);
+    font-weight: 700;
+  }
+
+  .bg-red .data-table .highlight td { color: var(--black); }
+  .bg-black .data-table th { border-bottom-color: rgba(255,255,255,0.3); }
+  .bg-black .data-table td { border-bottom-color: rgba(255,255,255,0.1); }
+  .bg-black .data-table .total td { border-top-color: rgba(255,255,255,0.4); }
+
+  /* Big number */
+  .big-number {
+    font-family: var(--font-headline);
+    font-weight: 700;
+    font-size: 6rem;
+    line-height: 1;
+    letter-spacing: -0.03em;
+  }
+
+  .big-number.red { color: var(--red); }
+  .big-number.green { color: #1B8A4A; }
+
+  /* Stat grid */
+  .stat-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 40px;
+    margin-top: 40px;
+  }
+
+  .stat-grid .stat-value {
+    font-family: var(--font-headline);
+    font-weight: 700;
+    font-size: 3rem;
+    line-height: 1.1;
+    margin-bottom: 8px;
+  }
+
+  .stat-grid .stat-label {
+    font-family: var(--font-sub);
+    font-weight: 600;
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    opacity: 0.5;
+  }
+
+  /* Bar chart */
+  .bar-chart {
+    display: flex;
+    align-items: flex-end;
+    gap: 12px;
+    height: 280px;
+    margin-top: 30px;
+    padding-bottom: 40px;
+    position: relative;
+  }
+
+  .bar-chart::after {
+    content: '';
+    position: absolute;
+    bottom: 38px;
+    left: 0;
+    right: 0;
+    height: 1px;
+    background: rgba(128,128,128,0.2);
+  }
+
+  .bar-group {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    position: relative;
+  }
+
+  .bar {
+    width: 70%;
+    border-radius: 4px 4px 0 0;
+    transition: height 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    position: relative;
+    min-height: 2px;
+  }
+
+  .bar.red { background: var(--red); }
+  .bar.black { background: var(--black); }
+  .bar.white-bar { background: rgba(255,255,255,0.8); }
+  .bar.gray-bar { background: rgba(255,255,255,0.2); }
+  .bar.green-bar { background: #1B8A4A; }
+  .bar.negative { background: var(--red); opacity: 0.6; }
+
+  .bar-value {
+    font-family: var(--font-sub);
+    font-weight: 700;
+    font-size: 0.85rem;
+    margin-bottom: 6px;
+    white-space: nowrap;
+  }
+
+  .bar-label {
+    font-family: var(--font-sub);
+    font-weight: 600;
+    font-size: 0.7rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    opacity: 0.5;
+    margin-top: 10px;
+    white-space: nowrap;
+  }
+
+  /* Capacity bars */
+  .capacity-row {
+    display: flex;
+    align-items: center;
+    margin-bottom: 20px;
+    gap: 20px;
+  }
+
+  .capacity-label {
+    width: 100px;
+    font-family: var(--font-sub);
+    font-weight: 600;
+    font-size: 0.9rem;
+  }
+
+  .capacity-track {
+    flex: 1;
+    height: 44px;
+    background: rgba(128,128,128,0.1);
+    border-radius: 6px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .capacity-fill {
+    height: 100%;
+    border-radius: 6px;
+    display: flex;
+    align-items: center;
+    padding-left: 16px;
+    font-family: var(--font-sub);
+    font-weight: 700;
+    font-size: 0.85rem;
+    color: white;
+    transition: width 1s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  }
+
+  .capacity-fill.fill-red { background: var(--red); }
+  .capacity-fill.fill-green { background: #1B8A4A; }
+  .capacity-fill.fill-yellow { background: #D4940A; }
+  .capacity-fill.fill-danger { background: #CC2200; }
+
+  .capacity-pct {
+    width: 60px;
+    text-align: right;
+    font-family: var(--font-headline);
+    font-weight: 700;
+    font-size: 1.5rem;
+  }
+
+  /* Two column */
+  .two-col {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 60px;
+    align-items: start;
+  }
+
+  /* Divider line */
+  .divider {
+    width: 80px;
+    height: 3px;
+    background: currentColor;
+    margin: 20px 0;
+    opacity: 0.3;
+  }
+
+  .divider.red-line { background: var(--red); opacity: 1; }
+
+  /* Spacer */
+  .spacer { height: 30px; }
+  .spacer-sm { height: 16px; }
+
+  /* Bullet list */
+  .bullet-list {
+    list-style: none;
+    padding: 0;
+  }
+
+  .bullet-list li {
+    padding: 10px 0 10px 24px;
+    position: relative;
+    font-family: var(--font-body);
+    font-size: 1.1rem;
+    line-height: 1.6;
+  }
+
+  .bullet-list li::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 18px;
+    width: 8px;
+    height: 8px;
+    background: var(--red);
+  }
+
+  .bg-red .bullet-list li::before { background: var(--black); }
+
+  /* Tag */
+  .tag {
+    display: inline-block;
+    font-family: var(--font-sub);
+    font-weight: 700;
+    font-size: 0.7rem;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    padding: 4px 10px;
+    border: 1.5px solid currentColor;
+    margin-right: 8px;
+    margin-bottom: 8px;
+  }
+
+  .tag.red-tag { border-color: var(--red); color: var(--red); }
+  .tag.green-tag { border-color: #1B8A4A; color: #1B8A4A; }
+
+  /* Pipeline row */
+  .pipeline-item {
+    display: flex;
+    align-items: center;
+    padding: 16px 0;
+    border-bottom: 1px solid rgba(128,128,128,0.15);
+    gap: 20px;
+  }
+
+  .pipeline-item:last-child { border-bottom: none; }
+
+  .pipeline-name {
+    flex: 1;
+    font-family: var(--font-sub);
+    font-weight: 600;
+    font-size: 1.1rem;
+  }
+
+  .pipeline-value {
+    font-family: var(--font-headline);
+    font-weight: 700;
+    font-size: 1.4rem;
+    width: 120px;
+    text-align: right;
+  }
+
+  .pipeline-prob {
+    width: 60px;
+    text-align: center;
+    font-family: var(--font-sub);
+    font-weight: 700;
+    font-size: 0.85rem;
+    padding: 4px 8px;
+    background: rgba(128,128,128,0.1);
+    border-radius: 4px;
+  }
+
+  .pipeline-type {
+    font-family: var(--font-sub);
+    font-weight: 600;
+    font-size: 0.7rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    opacity: 0.4;
+    width: 100px;
+  }
+
+  /* Responsive for presentation screens */
+  @media (min-width: 1920px) {
+    .headline { font-size: 5.5rem; }
+    .headline-large { font-size: 9rem; }
+    .body { font-size: 1.3rem; }
+    .slide { padding: 100px 140px; }
+  }
+
+  @media (max-width: 1200px) {
+    .slide { padding: 60px 60px; }
+    .headline { font-size: 3.2rem; }
+    .headline-large { font-size: 5rem; }
+    .big-number { font-size: 4.5rem; }
+    .stat-grid .stat-value { font-size: 2.2rem; }
+  }
+</style>
+</head>
+<body>
+
+<div class="deck" id="deck">
+
+  <!-- SLIDE 1: Heidag Title -->
+  <div class="slide bg-red active" data-slide="0">
+    <div class="label" style="opacity:0.6; margin-bottom: 30px;">HAI AGENCY</div>
+    <div class="headline-large" style="margin-bottom: 30px;">HEIDAG.</div>
+    <div class="divider" style="background: white; opacity: 0.4;"></div>
+    <div class="spacer-sm"></div>
+    <div class="body" style="font-size: 1.3rem; opacity: 0.8;">17 april 2026 — Bloemendaal</div>
+    <div class="body" style="font-size: 1.1rem; opacity: 0.5; margin-top: 6px;">Amé, Zoë & Nishant</div>
+  </div>
+
+  <!-- SLIDE 2: Agenda -->
+  <div class="slide bg-white" data-slide="1">
+    <div class="subheading" style="color: var(--red);">Programma</div>
+    <div class="headline" style="font-size: 3rem; margin-bottom: 24px;">AGENDA</div>
+    <table class="data-table" style="max-width: 850px;">
+      <tbody>
+        <tr>
+          <td style="width: 120px; opacity: 0.4; font-family: var(--font-sub); font-weight: 600; font-size: 0.9rem; vertical-align: top; padding-top: 16px;">10:00 – 10:30</td>
+          <td style="vertical-align: top; padding-top: 16px;">
+            <div style="font-family: var(--font-sub); font-weight: 700; font-size: 1.05rem; text-transform: uppercase;">Opening & check-in</div>
+            <div style="opacity: 0.5; font-size: 0.9rem; margin-top: 2px;">Hoe staan we ervoor? Verwachtingen voor vandaag.</div>
+          </td>
+        </tr>
+        <tr style="background: rgba(232,35,14,0.05);">
+          <td style="width: 120px; color: var(--red); font-family: var(--font-sub); font-weight: 700; font-size: 0.9rem; vertical-align: top; padding-top: 16px;">10:30 – 12:30</td>
+          <td style="vertical-align: top; padding-top: 16px;">
+            <div style="font-family: var(--font-sub); font-weight: 700; font-size: 1.05rem; text-transform: uppercase;">01 — Financieel overzicht</div>
+            <div style="opacity: 0.5; font-size: 0.9rem; margin-top: 2px;">Omzet, kosten, bezetting, Sef, kaspositie, pipeline, targets</div>
+          </td>
+        </tr>
+        <tr>
+          <td style="width: 120px; opacity: 0.3; font-family: var(--font-sub); font-weight: 600; font-size: 0.9rem; vertical-align: top; padding-top: 16px;">12:30 – 13:30</td>
+          <td style="vertical-align: top; padding-top: 16px; opacity: 0.4;">
+            <div style="font-family: var(--font-sub); font-weight: 700; font-size: 1.05rem; text-transform: uppercase;">Lunch</div>
+          </td>
+        </tr>
+        <tr>
+          <td style="width: 120px; opacity: 0.4; font-family: var(--font-sub); font-weight: 600; font-size: 0.9rem; vertical-align: top; padding-top: 16px;">13:30 – 15:00</td>
+          <td style="vertical-align: top; padding-top: 16px;">
+            <div style="font-family: var(--font-sub); font-weight: 700; font-size: 1.05rem; text-transform: uppercase;">02 — Groei & positionering</div>
+            <div style="opacity: 0.5; font-size: 0.9rem; margin-top: 2px;">Groei-roadmap, brand story, positionering, tone of voice</div>
+          </td>
+        </tr>
+        <tr>
+          <td style="width: 120px; opacity: 0.3; font-family: var(--font-sub); font-weight: 600; font-size: 0.9rem; vertical-align: top; padding-top: 16px;">15:00 – 15:15</td>
+          <td style="vertical-align: top; padding-top: 16px; opacity: 0.4;">
+            <div style="font-family: var(--font-sub); font-weight: 700; font-size: 1.05rem; text-transform: uppercase;">Pauze</div>
+          </td>
+        </tr>
+        <tr>
+          <td style="width: 120px; opacity: 0.4; font-family: var(--font-sub); font-weight: 600; font-size: 0.9rem; vertical-align: top; padding-top: 16px;">15:15 – 16:30</td>
+          <td style="vertical-align: top; padding-top: 16px;">
+            <div style="font-family: var(--font-sub); font-weight: 700; font-size: 1.05rem; text-transform: uppercase;">03 — Operatie & besluiten</div>
+            <div style="opacity: 0.5; font-size: 0.9rem; margin-top: 2px;">Retainers, kantoor, open punten, actielijst</div>
+          </td>
+        </tr>
+        <tr>
+          <td style="width: 120px; opacity: 0.4; font-family: var(--font-sub); font-weight: 600; font-size: 0.9rem; vertical-align: top; padding-top: 16px;">16:30 – 17:00</td>
+          <td style="vertical-align: top; padding-top: 16px;">
+            <div style="font-family: var(--font-sub); font-weight: 700; font-size: 1.05rem; text-transform: uppercase;">Afsluiting & next steps</div>
+            <div style="opacity: 0.5; font-size: 0.9rem; margin-top: 2px;">Samenvatting besluiten, eigenaarschap, deadlines</div>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- SLIDE 3: Section divider — Financieel -->
+  <div class="slide bg-black" data-slide="2">
+    <div class="label" style="opacity: 0.3; margin-bottom: 20px;">10:30 – 12:30</div>
+    <div class="headline-large" style="color: var(--red);">01</div>
+    <div class="headline" style="margin-top: 10px;">FINANCIEEL<br>OVERZICHT.</div>
+    <div class="divider red-line" style="margin-top: 30px;"></div>
+    <div class="body" style="opacity: 0.4; margin-top: 16px; font-size: 1rem;">Kosten, omzet, bezetting, pipeline & Sef-scenario</div>
+  </div>
+
+  <!-- SLIDE 4: Key Numbers -->
+  <div class="slide bg-black" data-slide="3">
+    <div class="subheading" style="opacity: 0.4;">September 2025 – April 2026</div>
+    <div class="headline" style="margin-bottom: 10px;">DE CIJFERS.</div>
+    <div class="divider" style="background: var(--red); opacity:1;"></div>
+    <div class="stat-grid">
+      <div>
+        <div class="stat-value" style="color: var(--white);">€149K</div>
+        <div class="stat-label">Totale omzet (ex BTW)</div>
+      </div>
+      <div>
+        <div class="stat-value" style="color: var(--red);">€162K</div>
+        <div class="stat-label">Totale kosten</div>
+      </div>
+      <div>
+        <div class="stat-value" style="color: var(--gray-dark);">-€12K</div>
+        <div class="stat-label">Netto resultaat</div>
+      </div>
+      <div>
+        <div class="stat-value" style="color: var(--white);">€15.456</div>
+        <div class="stat-label">Break-even /mnd</div>
+      </div>
+      <div>
+        <div class="stat-value" style="color: var(--white);">€7.500</div>
+        <div class="stat-label">Huidige MRR</div>
+      </div>
+      <div>
+        <div class="stat-value" style="color: var(--white);">€29.5K</div>
+        <div class="stat-label">Openstaande posten</div>
+      </div>
+    </div>
+    <div style="margin-top: 36px; max-width: 860px; font-family: var(--font-body); font-size: 1rem; line-height: 1.7; color: rgba(255,255,255,0.55);">
+      De eerste maanden waren investering — sinds december draait HAI structureel winst. Het cumulatieve verlies van €12K is in vier maanden bijna weggewerkt. MRR dekt nu 48% van de vaste lasten; dat is de grootste hefboom om naar stabiliteit te groeien.
+    </div>
+  </div>
+
+  <!-- SLIDE 4b: Focus Jan–Apr 2026 -->
+  <div class="slide bg-black" data-slide="4">
+    <div class="subheading" style="opacity: 0.4;">Januari – April 2026</div>
+    <div class="headline" style="margin-bottom: 10px;">DIT JAAR.</div>
+    <div class="divider" style="background: var(--red); opacity:1;"></div>
+    <div class="stat-grid">
+      <div>
+        <div class="stat-value" style="color: var(--white);">€83K</div>
+        <div class="stat-label">Omzet jan – apr</div>
+      </div>
+      <div>
+        <div class="stat-value" style="color: var(--red);">€70K</div>
+        <div class="stat-label">Kosten jan – apr</div>
+      </div>
+      <div>
+        <div class="stat-value" style="color: #1B8A4A;">+€13K</div>
+        <div class="stat-label">Netto resultaat</div>
+      </div>
+      <div>
+        <div class="stat-value" style="color: var(--white);">€27,6K</div>
+        <div class="stat-label">Gem. omzet /mnd (feb–apr)</div>
+      </div>
+      <div>
+        <div class="stat-value" style="color: var(--white);">41%</div>
+        <div class="stat-label">Gem. marge (feb–apr)</div>
+      </div>
+      <div>
+        <div class="stat-value" style="color: var(--white);">3 / 4</div>
+        <div class="stat-label">Maanden winstgevend</div>
+      </div>
+    </div>
+    <div style="margin-top: 36px; max-width: 860px; font-family: var(--font-body); font-size: 1rem; line-height: 1.7; color: rgba(255,255,255,0.55);">
+      2026 is positief gestart. Januari vertekent door timing — werk was gedaan maar pas in februari gefactureerd. De echte trend: drie maanden op rij winstgevend met gemiddeld 41% marge. Bij dit tempo is het cumulatieve verlies uit 2025 voor de zomer weggewerkt.
+    </div>
+  </div>
+
+  <!-- SLIDE 5: Omzet vs Kosten per maand -->
+  <div class="slide bg-white" data-slide="5" style="padding: 60px 80px;">
+    <div class="subheading" style="color: var(--red);">Overzicht per maand</div>
+    <div class="headline" style="font-size: 2.6rem; margin-bottom: 6px;">OMZET VS KOSTEN</div>
+    <div style="display: flex; gap: 20px; margin-bottom: 16px;">
+      <div style="display: flex; align-items: center; gap: 6px;"><div style="width: 14px; height: 14px; background: var(--red); border-radius: 2px;"></div><span class="label" style="opacity:0.7;">Omzet</span></div>
+      <div style="display: flex; align-items: center; gap: 6px;"><div style="width: 14px; height: 14px; background: var(--black); opacity: 0.2; border-radius: 2px;"></div><span class="label" style="opacity:0.7;">Kosten</span></div>
+    </div>
+
+    <div style="display: flex; align-items: flex-end; gap: 6px; height: 220px; padding-bottom: 0; position: relative;">
+      <!-- Sep -->
+      <div style="flex:1; display:flex; flex-direction:column; align-items:center; gap: 2px;">
+        <div style="display:flex; align-items:flex-end; gap:2px; height:200px; width:100%;">
+          <div style="flex:1; background: var(--red); border-radius:3px 3px 0 0; height:27%; min-height:2px;"></div>
+          <div style="flex:1; background: rgba(10,10,10,0.15); border-radius:3px 3px 0 0; height:50%;"></div>
+        </div>
+      </div>
+      <!-- Okt -->
+      <div style="flex:1; display:flex; flex-direction:column; align-items:center; gap: 2px;">
+        <div style="display:flex; align-items:flex-end; gap:2px; height:200px; width:100%;">
+          <div style="flex:1; background: var(--red); border-radius:3px 3px 0 0; height:50%;"></div>
+          <div style="flex:1; background: rgba(10,10,10,0.15); border-radius:3px 3px 0 0; height:89%;"></div>
+        </div>
+      </div>
+      <!-- Nov -->
+      <div style="flex:1; display:flex; flex-direction:column; align-items:center; gap: 2px;">
+        <div style="display:flex; align-items:flex-end; gap:2px; height:200px; width:100%;">
+          <div style="flex:1; background: var(--red); border-radius:3px 3px 0 0; height:49%;"></div>
+          <div style="flex:1; background: rgba(10,10,10,0.15); border-radius:3px 3px 0 0; height:72%;"></div>
+        </div>
+      </div>
+      <!-- Dec -->
+      <div style="flex:1; display:flex; flex-direction:column; align-items:center; gap: 2px;">
+        <div style="display:flex; align-items:flex-end; gap:2px; height:200px; width:100%;">
+          <div style="flex:1; background: var(--red); border-radius:3px 3px 0 0; height:82%;"></div>
+          <div style="flex:1; background: rgba(10,10,10,0.15); border-radius:3px 3px 0 0; height:76%;"></div>
+        </div>
+      </div>
+      <!-- Jan -->
+      <div style="flex:1; display:flex; flex-direction:column; align-items:center; gap: 2px;">
+        <div style="display:flex; align-items:flex-end; gap:2px; height:200px; width:100%;">
+          <div style="flex:1; background: var(--red); opacity:0.3; border-radius:3px 3px 0 0; height:1%;min-height:2px;"></div>
+          <div style="flex:1; background: rgba(10,10,10,0.15); border-radius:3px 3px 0 0; height:66%;"></div>
+        </div>
+      </div>
+      <!-- Feb -->
+      <div style="flex:1; display:flex; flex-direction:column; align-items:center; gap: 2px;">
+        <div style="display:flex; align-items:flex-end; gap:2px; height:200px; width:100%;">
+          <div style="flex:1; background: var(--red); border-radius:3px 3px 0 0; height:99%;"></div>
+          <div style="flex:1; background: rgba(10,10,10,0.15); border-radius:3px 3px 0 0; height:48%;"></div>
+        </div>
+      </div>
+      <!-- Mrt -->
+      <div style="flex:1; display:flex; flex-direction:column; align-items:center; gap: 2px;">
+        <div style="display:flex; align-items:flex-end; gap:2px; height:200px; width:100%;">
+          <div style="flex:1; background: var(--red); border-radius:3px 3px 0 0; height:91%;"></div>
+          <div style="flex:1; background: rgba(10,10,10,0.15); border-radius:3px 3px 0 0; height:49%;"></div>
+        </div>
+      </div>
+      <!-- Apr -->
+      <div style="flex:1; display:flex; flex-direction:column; align-items:center; gap: 2px;">
+        <div style="display:flex; align-items:flex-end; gap:2px; height:200px; width:100%;">
+          <div style="flex:1; background: var(--red); border-radius:3px 3px 0 0; height:70%;"></div>
+          <div style="flex:1; background: rgba(10,10,10,0.15); border-radius:3px 3px 0 0; height:56%;"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Result table underneath -->
+    <table style="width:100%; border-collapse:collapse; margin-top: 8px; font-family: var(--font-body);">
+      <tr>
+        <td style="text-align:center; padding:4px; font-family:var(--font-sub); font-weight:600; font-size:0.7rem; text-transform:uppercase; letter-spacing:0.05em; opacity:0.4;">Sep</td>
+        <td style="text-align:center; padding:4px; font-family:var(--font-sub); font-weight:600; font-size:0.7rem; text-transform:uppercase; letter-spacing:0.05em; opacity:0.4;">Okt</td>
+        <td style="text-align:center; padding:4px; font-family:var(--font-sub); font-weight:600; font-size:0.7rem; text-transform:uppercase; letter-spacing:0.05em; opacity:0.4;">Nov</td>
+        <td style="text-align:center; padding:4px; font-family:var(--font-sub); font-weight:600; font-size:0.7rem; text-transform:uppercase; letter-spacing:0.05em; opacity:0.4;">Dec</td>
+        <td style="text-align:center; padding:4px; font-family:var(--font-sub); font-weight:600; font-size:0.7rem; text-transform:uppercase; letter-spacing:0.05em; opacity:0.4;">Jan*</td>
+        <td style="text-align:center; padding:4px; font-family:var(--font-sub); font-weight:600; font-size:0.7rem; text-transform:uppercase; letter-spacing:0.05em; opacity:0.4;">Feb</td>
+        <td style="text-align:center; padding:4px; font-family:var(--font-sub); font-weight:600; font-size:0.7rem; text-transform:uppercase; letter-spacing:0.05em; opacity:0.4;">Mrt</td>
+        <td style="text-align:center; padding:4px; font-family:var(--font-sub); font-weight:600; font-size:0.7rem; text-transform:uppercase; letter-spacing:0.05em; opacity:0.4;">Apr*</td>
+      </tr>
+      <tr style="font-family:var(--font-sub); font-weight:600; font-size:0.75rem;">
+        <td style="text-align:center; padding:3px; opacity:0.5;">€8,6K</td>
+        <td style="text-align:center; padding:3px; opacity:0.5;">€16,1K</td>
+        <td style="text-align:center; padding:3px; opacity:0.5;">€15,5K</td>
+        <td style="text-align:center; padding:3px; opacity:0.5;">€26,2K</td>
+        <td style="text-align:center; padding:3px; opacity:0.3;">€0,3K</td>
+        <td style="text-align:center; padding:3px; opacity:0.5;">€31,5K</td>
+        <td style="text-align:center; padding:3px; opacity:0.5;">€29,1K</td>
+        <td style="text-align:center; padding:3px; opacity:0.5;">€22,0K</td>
+      </tr>
+      <tr style="border-top: 1px solid rgba(0,0,0,0.08);">
+        <td style="text-align:center; padding:6px 3px; font-family:var(--font-sub); font-weight:700; font-size:0.85rem; color: var(--red);">-€7,3K</td>
+        <td style="text-align:center; padding:6px 3px; font-family:var(--font-sub); font-weight:700; font-size:0.85rem; color: var(--red);">-€12,5K</td>
+        <td style="text-align:center; padding:6px 3px; font-family:var(--font-sub); font-weight:700; font-size:0.85rem; color: var(--red);">-€7,5K</td>
+        <td style="text-align:center; padding:6px 3px; font-family:var(--font-sub); font-weight:700; font-size:0.85rem; color: #1B8A4A;">+€1,9K</td>
+        <td style="text-align:center; padding:6px 3px; font-family:var(--font-sub); font-weight:700; font-size:0.85rem; color: var(--red); opacity:0.4;">-€20,7K</td>
+        <td style="text-align:center; padding:6px 3px; font-family:var(--font-sub); font-weight:700; font-size:0.85rem; color: #1B8A4A;">+€16,1K</td>
+        <td style="text-align:center; padding:6px 3px; font-family:var(--font-sub); font-weight:700; font-size:0.85rem; color: #1B8A4A;">+€13,4K</td>
+        <td style="text-align:center; padding:6px 3px; font-family:var(--font-sub); font-weight:700; font-size:0.85rem; color: #1B8A4A;">+€4,3K</td>
+      </tr>
+      <tr>
+        <td style="text-align:center; padding:2px 3px; font-family:var(--font-sub); font-weight:600; font-size:0.7rem; color: var(--red); opacity:0.6;">-84%</td>
+        <td style="text-align:center; padding:2px 3px; font-family:var(--font-sub); font-weight:600; font-size:0.7rem; color: var(--red); opacity:0.6;">-78%</td>
+        <td style="text-align:center; padding:2px 3px; font-family:var(--font-sub); font-weight:600; font-size:0.7rem; color: var(--red); opacity:0.6;">-48%</td>
+        <td style="text-align:center; padding:2px 3px; font-family:var(--font-sub); font-weight:600; font-size:0.7rem; color: #1B8A4A;">+7%</td>
+        <td style="text-align:center; padding:2px 3px; font-family:var(--font-sub); font-weight:600; font-size:0.7rem; opacity:0.2;">n.v.t.</td>
+        <td style="text-align:center; padding:2px 3px; font-family:var(--font-sub); font-weight:600; font-size:0.7rem; color: #1B8A4A;">+51%</td>
+        <td style="text-align:center; padding:2px 3px; font-family:var(--font-sub); font-weight:600; font-size:0.7rem; color: #1B8A4A;">+46%</td>
+        <td style="text-align:center; padding:2px 3px; font-family:var(--font-sub); font-weight:600; font-size:0.7rem; color: #1B8A4A;">+20%</td>
+      </tr>
+    </table>
+    <div class="label" style="margin-top: 12px;">* Jan = timing (werk gedaan, gefactureerd in feb). Apr = incl. Sef-kosten halve maand + verstuurde facturen, maand nog niet afgelopen.</div>
+    <div style="margin-top: 14px; padding: 12px 16px; background: rgba(232,35,14,0.06); border-left: 3px solid var(--red); border-radius: 0 4px 4px 0;">
+      <div style="font-family: var(--font-sub); font-weight: 700; font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.06em; opacity: 0.5; margin-bottom: 6px;">Nog te factureren in april (niet in €22K hierboven)</div>
+      <div style="display: flex; gap: 32px; font-family: var(--font-sub); font-size: 0.9rem;">
+        <span><strong>MER-04</strong> Dubbing — €4.025</span>
+        <span><strong>TEX-01</strong> — €5.000</span>
+        <span style="font-weight: 700; color: #1B8A4A;">= +€9.025 ex BTW</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- SLIDE 4: Kostenstructuur -->
+  <div class="slide bg-white" data-slide="6">
+    <div class="subheading" style="color: var(--red);">Kosten</div>
+    <div class="headline" style="font-size: 3rem;">STRUCTURELE KOSTEN</div>
+    <div class="spacer-sm"></div>
+    <div class="two-col">
+      <div>
+        <table class="data-table">
+          <thead>
+            <tr><th>Kostenpost</th><th class="right">Per maand</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Management fee (Amé + Zoë)</td><td class="right">€6.500</td></tr>
+            <tr><td>Personeel Lizzy (Tentoo)</td><td class="right">€5.169</td></tr>
+            <tr><td>Kantoor Rivvia</td><td class="right">€2.600</td></tr>
+            <tr><td>Boekhouding AdFinQ</td><td class="right">€317</td></tr>
+            <tr><td>Tooling & software</td><td class="right">€370</td></tr>
+            <tr><td>Overig</td><td class="right">€500</td></tr>
+            <tr class="total"><td>Totaal</td><td class="right">€15.456</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div>
+        <div class="spacer"></div>
+        <div class="big-number" style="color: var(--black);">€15.5K</div>
+        <div class="body" style="margin-top: 10px; opacity: 0.6;">per maand om break-even te draaien</div>
+        <div class="spacer"></div>
+        <div class="label">= 124 uur bij €125/u</div>
+        <div class="label">= 5,6 uur per werkdag</div>
+        <div class="spacer"></div>
+        <div style="padding:12px 16px; background:rgba(232,35,14,0.06); border-left:3px solid var(--red); border-radius:0 6px 6px 0;">
+          <div style="font-family:var(--font-sub); font-weight:700; font-size:0.75rem; text-transform:uppercase; letter-spacing:0.06em; opacity:0.4; margin-bottom:6px;">Marge per project</div>
+          <div style="font-family:var(--font-body); font-size:0.9rem; line-height:1.6; color:rgba(0,0,0,0.7);">
+            Urenregistratie loopt sinds <strong style="color:var(--black);">16 maart</strong>. Nog te weinig data voor betrouwbare marges per project. Eerste inzichten verwacht na Q2.
+          </div>
+          <div style="display:flex; gap:14px; margin-top:10px; flex-wrap:wrap;">
+            <span style="font-family:var(--font-sub); font-size:0.75rem; padding:3px 8px; background:rgba(0,0,0,0.06); border-radius:3px;">Zoë €18,47/u</span>
+            <span style="font-family:var(--font-sub); font-size:0.75rem; padding:3px 8px; background:rgba(0,0,0,0.06); border-radius:3px;">Amé €18,47/u</span>
+            <span style="font-family:var(--font-sub); font-size:0.75rem; padding:3px 8px; background:rgba(0,0,0,0.06); border-radius:3px;">Lizzy €29,37/u</span>
+            <span style="font-family:var(--font-sub); font-size:0.75rem; padding:3px 8px; background:rgba(0,0,0,0.06); border-radius:3px;">Sef €40,87/u</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- De situatie nu -->
+  <div class="slide bg-black" data-slide="7" style="padding: 60px 80px;">
+    <div class="subheading" style="color: var(--red);">Waarom dit urgent is</div>
+    <div class="headline" style="font-size: 3rem; margin-bottom: 16px;">DE SITUATIE NU.</div>
+    <div class="divider red-line"></div>
+
+    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 50px; margin-top: 24px;">
+      <!-- LEFT: Per-person capacity from Float + Production Approaches -->
+      <div>
+        <!-- ZOË -->
+        <div style="margin-bottom: 22px;">
+          <div style="display:flex; justify-content:space-between; align-items:baseline; margin-bottom: 6px;">
+            <div style="font-family:var(--font-sub); font-weight:700; font-size:1rem;">ZOË</div>
+            <div style="font-family:var(--font-headline); font-weight:700; font-size:1.4rem; color:var(--red);">136%</div>
+          </div>
+          <div style="height:32px; background:rgba(255,255,255,0.08); border-radius:4px; position:relative; overflow:hidden;">
+            <div style="width:100%; height:100%; background:var(--red); border-radius:4px;"></div>
+          </div>
+          <div style="font-family:var(--font-body); font-size:0.8rem; opacity:0.4; margin-top:4px;">66h capaciteit rest april · 90h ingepland in Float</div>
+          <div style="font-family:var(--font-body); font-size:0.8rem; opacity:0.5; margin-top:2px;">Vivition 42h · Meetings 25h · Stëlz 5h · overig 18h</div>
+        </div>
+
+        <!-- LIZZY -->
+        <div style="margin-bottom: 22px;">
+          <div style="display:flex; justify-content:space-between; align-items:baseline; margin-bottom: 6px;">
+            <div style="font-family:var(--font-sub); font-weight:700; font-size:1rem;">LIZZY</div>
+            <div style="font-family:var(--font-headline); font-weight:700; font-size:1.4rem; color:#D4940A;">61%</div>
+          </div>
+          <div style="height:32px; background:rgba(255,255,255,0.08); border-radius:4px; overflow:hidden; position:relative;">
+            <div style="width:61%; height:100%; background:#D4940A; border-radius:4px;"></div>
+            <div style="position:absolute; top:0; left:61%; width:39%; height:100%; background:repeating-linear-gradient(45deg, transparent, transparent 4px, rgba(255,255,255,0.04) 4px, rgba(255,255,255,0.04) 8px); border-radius:0 4px 4px 0;"></div>
+          </div>
+          <div style="font-family:var(--font-body); font-size:0.8rem; opacity:0.4; margin-top:4px;">88h capaciteit rest april · 54h ingepland in Float</div>
+          <div style="font-family:var(--font-body); font-size:0.8rem; color:#D4940A; margin-top:4px; font-weight:600;">→ 39% is geen ruimte — Lizzy wacht op Zoë</div>
+          <div style="font-family:var(--font-body); font-size:0.75rem; opacity:0.45; margin-top:2px;">Stëlz creative formats, Texels, Meroda: kan pas starten als Zoë de creatieve basis legt</div>
+        </div>
+
+        <!-- AMÉ -->
+        <div>
+          <div style="display:flex; justify-content:space-between; align-items:baseline; margin-bottom: 6px;">
+            <div style="font-family:var(--font-sub); font-weight:700; font-size:1rem;">AMÉ</div>
+            <div style="font-family:var(--font-sub); font-weight:700; font-size:0.85rem; color:var(--red);">46h in Float</div>
+          </div>
+          <div style="display:flex; gap:6px; flex-wrap:wrap;">
+            <span style="font-family:var(--font-sub); font-size:0.75rem; padding:3px 8px; background:var(--red); opacity:0.8; border-radius:3px; color:white;">VIV-01 strategie: 21h</span>
+            <span style="font-family:var(--font-sub); font-size:0.75rem; padding:3px 8px; background:rgba(255,255,255,0.1); border-radius:3px;">Meetings: 20h</span>
+            <span style="font-family:var(--font-sub); font-size:0.75rem; padding:3px 8px; background:rgba(255,255,255,0.1); border-radius:3px;">Sales: 3,5h</span>
+          </div>
+          <div style="font-family:var(--font-body); font-size:0.8rem; color:var(--red); margin-top:6px; font-weight:600;">→ 45% van Amé's tijd gaat naar productie i.p.v. sales</div>
+        </div>
+      </div>
+
+      <!-- RIGHT: The consequences -->
+      <div>
+        <div class="label" style="margin-bottom: 10px; opacity: 0.4;">Zoë is de bottleneck</div>
+        <div style="padding:14px 16px; background:rgba(232,35,14,0.1); border-left:3px solid var(--red); border-radius:0 6px 6px 0; margin-bottom: 16px;">
+          <div style="font-family:var(--font-body); font-size:0.9rem; line-height:1.8; color:rgba(255,255,255,0.7);">
+            Zoë start elk project: creative direction, system setup, concepting. Pas daarna kan Lizzy aan productie beginnen. <strong style="color:white;">Als Zoë vastzit, staat alles stil.</strong>
+          </div>
+        </div>
+
+        <div class="label" style="margin-bottom: 10px; opacity: 0.4;">Wachtrij achter Zoë</div>
+        <div style="font-family:var(--font-body); font-size:0.85rem; line-height:1.7; color:rgba(255,255,255,0.6); margin-bottom: 16px;">
+          <span style="color:white; font-weight:600;">Vivition</span> — 93h Zoë, 74h Lizzy resterend<br>
+          <span style="color:white; font-weight:600;">Stëlz</span> — creative formats + images (Zoë eerst)<br>
+          <span style="color:white; font-weight:600;">Texels</span> — 96h, wil starten wk 4 apr, <span style="color:var(--red);">niemand vrij</span><br>
+          <span style="color:white; font-weight:600;">Meroda retainer</span> — start mei, <span style="color:var(--red);">niemand vrij</span>
+        </div>
+
+        <div class="label" style="margin-bottom: 10px; opacity: 0.4;">Ondertussen</div>
+        <ul class="bullet-list" style="color: white;">
+          <li>Amé besteedt 45% van haar tijd aan productie — <strong>sales, BD en brand building liggen stil</strong></li>
+          <li>Er is momentum en sterke cases, maar <strong>geen ruimte om de pipeline te vullen</strong></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- Sef Scenario -->
+  <div class="slide bg-black" data-slide="8">
+    <div class="subheading" style="color: var(--red);">Team uitbreiding</div>
+    <div class="headline">SEF HANSEN.</div>
+    <div class="divider red-line"></div>
+    <div class="spacer-sm"></div>
+    <div class="two-col">
+      <div>
+        <ul class="bullet-list" style="color: white;">
+          <li>Freelance — 3 dagen per week</li>
+          <li>Start maandag 20 april</li>
+          <li>Maandfee: €4.250</li>
+          <li>Kostprijs: €41/uur</li>
+          <li>+103 productieve uren per maand</li>
+        </ul>
+      </div>
+      <div>
+        <div class="label" style="margin-bottom: 16px;">Ratio-analyse</div>
+        <table class="data-table" style="color: white;">
+          <thead><tr><th>Tarief</th><th class="right">Ratio</th></tr></thead>
+          <tbody>
+            <tr><td>€100/uur</td><td class="right">2,4×</td></tr>
+            <tr><td>€125/uur</td><td class="right">3,1×</td></tr>
+            <tr><td>€150/uur</td><td class="right">3,7×</td></tr>
+          </tbody>
+        </table>
+        <div class="spacer-sm"></div>
+        <div class="label">Minimale ratio: 2× — alle scenario's voldoen</div>
+      </div>
+    </div>
+    <div class="spacer-sm"></div>
+    <div style="display: flex; gap: 30px; flex-wrap: wrap;">
+      <div>
+        <div class="label" style="margin-bottom: 6px;">Nieuw break-even</div>
+        <div style="font-family: var(--font-headline); font-weight: 700; font-size: 2.2rem; color: var(--red);">€19.706</div>
+      </div>
+      <div>
+        <div class="label" style="margin-bottom: 6px;">Capaciteit +31%</div>
+        <div style="font-family: var(--font-headline); font-weight: 700; font-size: 2.2rem; color: white;">326 → 429 u/m</div>
+      </div>
+    </div>
+    <div class="spacer-sm"></div>
+    <div class="label" style="margin-bottom: 10px; opacity: 0.4;">Revenue ceiling @€125/uur</div>
+    <div style="display: flex; gap: 40px; align-items: flex-end;">
+      <div>
+        <div style="font-family:var(--font-sub); font-size:0.8rem; opacity:0.5; margin-bottom:4px;">Zonder Sef (326h)</div>
+        <div style="font-family: var(--font-headline); font-weight: 700; font-size: 1.8rem; color: rgba(255,255,255,0.5);">€40.750</div>
+      </div>
+      <div style="font-family: var(--font-headline); font-weight: 700; font-size: 1.4rem; color: var(--red); padding-bottom: 4px;">→</div>
+      <div>
+        <div style="font-family:var(--font-sub); font-size:0.8rem; opacity:0.5; margin-bottom:4px;">Met Sef + Amé vrij (412h)</div>
+        <div style="font-family: var(--font-headline); font-weight: 700; font-size: 1.8rem; color: #1B8A4A;">€51.500</div>
+      </div>
+      <div>
+        <div style="font-family:var(--font-sub); font-size:0.75rem; padding:4px 10px; background:rgba(27,138,74,0.15); color:#1B8A4A; border-radius:4px; font-weight:600;">+€10.750/mnd</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SLIDE 6: Keteneffect — Het probleem -->
+  <!-- SLIDE 8: Keteneffect — De oplossing -->
+  <div class="slide bg-red" data-slide="9">
+    <div class="subheading" style="opacity: 0.6;">De oplossing</div>
+    <div class="headline" style="font-size: 3.8rem; margin-bottom: 30px;">HET KETEN-<br>EFFECT.</div>
+    <div style="display: flex; align-items: center; gap: 20px; margin-bottom: 40px;">
+      <div style="background: rgba(0,0,0,0.15); border-radius: 10px; padding: 24px 28px; flex: 1; text-align: center;">
+        <div style="font-family: var(--font-headline); font-weight: 700; font-size: 1.8rem;">SEF</div>
+        <div style="font-family: var(--font-body); font-size: 0.95rem; opacity: 0.8; margin-top: 6px;">Creatieve productie</div>
+        <div style="font-family: var(--font-body); font-size: 0.8rem; opacity: 0.5; margin-top: 2px;">Neemt productiewerk over van Zoë</div>
+      </div>
+      <div style="font-family: var(--font-headline); font-weight: 700; font-size: 2rem;">→</div>
+      <div style="background: rgba(0,0,0,0.15); border-radius: 10px; padding: 24px 28px; flex: 1; text-align: center;">
+        <div style="font-family: var(--font-headline); font-weight: 700; font-size: 1.8rem;">ZOË</div>
+        <div style="font-family: var(--font-body); font-size: 0.95rem; opacity: 0.8; margin-top: 6px;">Creative Direction & PM</div>
+        <div style="font-family: var(--font-body); font-size: 0.8rem; opacity: 0.5; margin-top: 2px;">Leidinggevende rol over projecten</div>
+      </div>
+      <div style="font-family: var(--font-headline); font-weight: 700; font-size: 2rem;">→</div>
+      <div style="background: rgba(0,0,0,0.15); border-radius: 10px; padding: 24px 28px; flex: 1; text-align: center;">
+        <div style="font-family: var(--font-headline); font-weight: 700; font-size: 1.8rem;">AMÉ</div>
+        <div style="font-family: var(--font-body); font-size: 0.95rem; opacity: 0.8; margin-top: 6px;">Sales, BD & Brand Building</div>
+        <div style="font-family: var(--font-body); font-size: 0.8rem; opacity: 0.5; margin-top: 2px;">Weg uit productie en PM</div>
+      </div>
+    </div>
+    <div style="display: flex; gap: 40px; margin-bottom: 30px;">
+      <div style="flex:1; border-top: 2px solid rgba(0,0,0,0.2); padding-top: 14px;">
+        <div style="font-family:var(--font-sub); font-weight:700; font-size:0.75rem; text-transform:uppercase; letter-spacing:0.06em; opacity:0.5; margin-bottom:6px;">Korte termijn</div>
+        <div style="font-family:var(--font-body); font-size:1.05rem; line-height:1.6;">Pipeline vullen voor juni–juli. Deals sluiten met warme leads uit de pipeline.</div>
+      </div>
+      <div style="flex:1; border-top: 2px solid rgba(0,0,0,0.2); padding-top: 14px;">
+        <div style="font-family:var(--font-sub); font-weight:700; font-size:0.75rem; text-transform:uppercase; letter-spacing:0.06em; opacity:0.5; margin-bottom:6px;">Lange termijn</div>
+        <div style="font-family:var(--font-body); font-size:1.05rem; line-height:1.6;">Brand building & marketing starten. Sterke cases uitdragen, structureel nieuwe leads genereren.</div>
+      </div>
+    </div>
+    <div style="font-family:var(--font-body); font-size:1rem; opacity:0.65; max-width:700px;">Freelance = maandelijks opzegbaar. Minimaal risico, maximale flexibiliteit.</div>
+  </div>
+
+  <!-- SLIDE 7: Bezetting -->
+  <div class="slide bg-white" data-slide="10">
+    <div class="subheading" style="color: var(--red);">Capaciteit</div>
+    <div class="headline" style="font-size: 3rem; margin-bottom: 30px;">BEZETTING APR – JUL</div>
+    <!-- Legenda -->
+    <div style="display: flex; gap: 20px; margin-bottom: 20px;">
+      <div style="display: flex; align-items: center; gap: 6px;"><div style="width: 14px; height: 14px; background: #1B8A4A; border-radius: 2px;"></div><span class="label" style="opacity:0.7;">Bevestigd</span></div>
+      <div style="display: flex; align-items: center; gap: 6px;"><div style="width: 14px; height: 14px; background: repeating-linear-gradient(45deg, #1B8A4A, #1B8A4A 3px, rgba(27,138,74,0.3) 3px, rgba(27,138,74,0.3) 6px); border-radius: 2px;"></div><span class="label" style="opacity:0.7;">Pipeline</span></div>
+    </div>
+
+    <!-- Rest apr: 196h bevestigd -->
+    <div class="capacity-row">
+      <div class="capacity-label">Rest apr</div>
+      <div class="capacity-track">
+        <div class="capacity-fill fill-green" style="width: 96%;">196h / 203h</div>
+      </div>
+      <div class="capacity-pct" style="color: #1B8A4A;">96%</div>
+    </div>
+    <div style="margin: -12px 0 16px 120px; font-family:var(--font-sub); font-size:0.7rem; opacity:0.45; line-height:1.5;">Vivition 70h · Stëlz 85h · MER-04 Dubbing 26h · Texels 10h · Plnktn 5h</div>
+
+    <!-- Mei: 365h bevestigd -->
+    <div class="capacity-row">
+      <div class="capacity-label">Mei</div>
+      <div class="capacity-track">
+        <div class="capacity-fill fill-green" style="width: 85%;">365h / 430h</div>
+      </div>
+      <div class="capacity-pct" style="color: #1B8A4A;">85%</div>
+    </div>
+    <div style="margin: -12px 0 16px 120px; font-family:var(--font-sub); font-size:0.7rem; opacity:0.45; line-height:1.5;">Vivition 132h · Texels 86h · Meroda retainer 60h · MER-03 Productiedagen 36h · MER-03 SPF 29h · Stëlz 22h</div>
+
+    <!-- Juni: 60h bevestigd + 60h pipeline -->
+    <div class="capacity-row">
+      <div class="capacity-label">Juni</div>
+      <div class="capacity-track">
+        <div style="display:flex; height:100%;">
+          <div class="capacity-fill fill-green" style="width: 14%; border-radius: 6px 0 0 6px; padding-left:12px;">60h</div>
+          <div class="capacity-fill" style="width: 14%; border-radius: 0 6px 6px 0; background: repeating-linear-gradient(45deg, #1B8A4A, #1B8A4A 3px, rgba(27,138,74,0.3) 3px, rgba(27,138,74,0.3) 6px); padding-left:8px;">60h</div>
+        </div>
+      </div>
+      <div class="capacity-pct" style="color: #CC2200;">28%</div>
+    </div>
+    <div style="margin: -12px 0 16px 120px; font-family:var(--font-sub); font-size:0.7rem; line-height:1.5;"><span style="opacity:0.45;">Meroda retainer 60h</span> <span style="opacity:0.35;">·</span> <span style="opacity:0.35; font-style:italic;">FlowTraders 60h (pipeline)</span></div>
+
+    <!-- Juli: 160h bevestigd + 60h pipeline -->
+    <div class="capacity-row">
+      <div class="capacity-label">Juli</div>
+      <div class="capacity-track">
+        <div style="display:flex; height:100%;">
+          <div class="capacity-fill fill-green" style="width: 37%; border-radius: 6px 0 0 6px; padding-left:12px;">160h</div>
+          <div class="capacity-fill" style="width: 14%; border-radius: 0 6px 6px 0; background: repeating-linear-gradient(45deg, #1B8A4A, #1B8A4A 3px, rgba(27,138,74,0.3) 3px, rgba(27,138,74,0.3) 6px); padding-left:8px;">60h</div>
+        </div>
+      </div>
+      <div class="capacity-pct" style="color: #D4940A;">51%</div>
+    </div>
+    <div style="margin: -12px 0 16px 120px; font-family:var(--font-sub); font-size:0.7rem; line-height:1.5;"><span style="opacity:0.45;">Civas 100h · Meroda retainer 60h</span> <span style="opacity:0.35;">·</span> <span style="opacity:0.35; font-style:italic;">FlowTraders 60h (pipeline)</span></div>
+
+    <div class="spacer-sm"></div>
+    <div style="display: flex; gap: 40px; align-items: flex-end; margin-top: 6px;">
+      <div>
+        <div class="label" style="margin-bottom: 4px; opacity: 0.4;">Revenue ceiling @€125/u</div>
+        <div style="font-family: var(--font-headline); font-weight: 700; font-size: 1.6rem; color: var(--black);">€51.500<span style="font-size: 0.9rem; opacity: 0.4;">/mnd</span></div>
+      </div>
+      <div>
+        <div class="label" style="margin-bottom: 4px; opacity: 0.4;">Break-even</div>
+        <div style="font-family: var(--font-headline); font-weight: 700; font-size: 1.6rem; color: var(--red);">€19.706<span style="font-size: 0.9rem; opacity: 0.4;">/mnd</span></div>
+      </div>
+      <div>
+        <div class="label" style="margin-bottom: 4px; opacity: 0.4;">Max marge</div>
+        <div style="font-family: var(--font-headline); font-weight: 700; font-size: 1.6rem; color: #1B8A4A;">62%</div>
+      </div>
+    </div>
+    <div style="font-family:var(--font-body); font-size:0.75rem; opacity:0.35; margin-top:8px;">Capaciteit inclusief Sef Hansen (103h/mnd). Pipeline = gewogen pipeline (50% kans). Revenue ceiling = 412h × €125 bij 100% bezetting.</div>
+  </div>
+
+  <!-- SLIDE 8: Omzet vs Kosten projectie -->
+  <div class="slide bg-black" data-slide="11">
+    <div class="subheading" style="color: var(--red);">Vooruitzicht</div>
+    <div class="headline" style="font-size: 3rem; margin-bottom: 10px;">OMZET VS KOSTEN</div>
+    <div class="divider red-line"></div>
+    <table class="data-table" style="color: white; max-width: 900px;">
+      <thead>
+        <tr><th></th><th class="right">Rest apr</th><th class="right">Mei</th><th class="right">Juni</th><th class="right">Juli</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Omzet (bevestigd)</td><td class="right">€23.938</td><td class="right">€47.475</td><td class="right" style="opacity:0.5;">€7.500</td><td class="right" style="opacity:0.5;">€17.500</td></tr>
+        <tr style="font-size:0.85rem; opacity:0.4;"><td>Omzet (pipeline 50%)</td><td class="right">—</td><td class="right">—</td><td class="right" style="font-style:italic;">€7.500</td><td class="right" style="font-style:italic;">€7.500</td></tr>
+        <tr style="border-top: 1px solid rgba(255,255,255,0.1);"><td>Totaal omzet</td><td class="right">€23.938</td><td class="right">€47.475</td><td class="right">€15.000</td><td class="right">€25.000</td></tr>
+        <tr><td>Structurele kosten</td><td class="right" style="opacity:0.5;">€9.853</td><td class="right" style="opacity:0.5;">€19.706</td><td class="right" style="opacity:0.5;">€19.706</td><td class="right" style="opacity:0.5;">€19.706</td></tr>
+        <tr class="total">
+          <td>Resultaat</td>
+          <td class="right" style="color: #1B8A4A;">+€14.085</td>
+          <td class="right" style="color: #1B8A4A;">+€27.769</td>
+          <td class="right" style="color: var(--red);">-€4.706</td>
+          <td class="right" style="color: #1B8A4A;">+€5.294</td>
+        </tr>
+      </tbody>
+    </table>
+    <div style="font-family:var(--font-body); font-size:0.8rem; opacity:0.4; margin-top:10px; max-width:900px; line-height:1.6;">
+      Mei omzet is bevestigd werk, maar gaat uit van volledige levering — afhankelijk van capaciteit (zie bottleneck). Juni/juli: FlowTraders (50%) nog niet getekend.
+    </div>
+    <div class="spacer"></div>
+    <div class="two-col" style="max-width: 900px;">
+      <div>
+        <div class="label" style="margin-bottom: 6px;">Apr + Mei winst</div>
+        <div style="font-family: var(--font-headline); font-weight: 700; font-size: 2.4rem; color: #1B8A4A;">+€41.854</div>
+      </div>
+      <div>
+        <div class="label" style="margin-bottom: 6px;">Juni gap (zonder nieuwe deals)</div>
+        <div style="font-family: var(--font-headline); font-weight: 700; font-size: 2.4rem; color: var(--red);">-€4.706</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Kaspositie projectie -->
+  <div class="slide bg-black" data-slide="12" style="padding: 60px 80px;">
+    <div class="subheading" style="color: var(--red);">Liquiditeit</div>
+    <div class="headline" style="font-size: 3rem; margin-bottom: 8px;">KASPOSITIE</div>
+    <div class="divider red-line"></div>
+    <div style="font-family:var(--font-body); font-size:0.85rem; opacity:0.4; margin-bottom: 20px;">Projectie op basis van bevestigde omzet, betaaltermijnen (14d &lt;€5K / 50% vooruit + 30d &gt;€5K) en vaste kosten op de 24e.</div>
+
+    <!-- SVG Chart -->
+    <div style="position: relative; width: 100%; max-width: 900px; height: 340px;">
+      <svg viewBox="0 0 900 340" style="width: 100%; height: 100%;" xmlns="http://www.w3.org/2000/svg">
+        <!-- Grid lines -->
+        <line x1="80" y1="30" x2="860" y2="30" stroke="rgba(255,255,255,0.05)" stroke-width="1"/>
+        <line x1="80" y1="90" x2="860" y2="90" stroke="rgba(255,255,255,0.05)" stroke-width="1"/>
+        <line x1="80" y1="150" x2="860" y2="150" stroke="rgba(255,255,255,0.05)" stroke-width="1"/>
+        <line x1="80" y1="210" x2="860" y2="210" stroke="rgba(255,255,255,0.05)" stroke-width="1"/>
+        <!-- Zero line -->
+        <line x1="80" y1="270" x2="860" y2="270" stroke="var(--red)" stroke-width="1.5" stroke-dasharray="6,4" opacity="0.6"/>
+        <text x="68" y="274" fill="var(--red)" font-size="11" text-anchor="end" font-family="var(--font-sub)" opacity="0.6">€0</text>
+
+        <!-- Y-axis labels -->
+        <text x="68" y="34" fill="rgba(255,255,255,0.35)" font-size="11" text-anchor="end" font-family="var(--font-sub)">€40K</text>
+        <text x="68" y="94" fill="rgba(255,255,255,0.35)" font-size="11" text-anchor="end" font-family="var(--font-sub)">€30K</text>
+        <text x="68" y="154" fill="rgba(255,255,255,0.35)" font-size="11" text-anchor="end" font-family="var(--font-sub)">€20K</text>
+        <text x="68" y="214" fill="rgba(255,255,255,0.35)" font-size="11" text-anchor="end" font-family="var(--font-sub)">€10K</text>
+        <text x="68" y="314" fill="rgba(255,255,255,0.35)" font-size="11" text-anchor="end" font-family="var(--font-sub)">-€10K</text>
+
+        <!-- X-axis labels -->
+        <text x="120" y="335" fill="rgba(255,255,255,0.5)" font-size="12" text-anchor="middle" font-family="var(--font-sub)">Apr</text>
+        <text x="250" y="335" fill="rgba(255,255,255,0.5)" font-size="12" text-anchor="middle" font-family="var(--font-sub)">Mei</text>
+        <text x="380" y="335" fill="rgba(255,255,255,0.5)" font-size="12" text-anchor="middle" font-family="var(--font-sub)">Jun</text>
+        <text x="510" y="335" fill="rgba(255,255,255,0.5)" font-size="12" text-anchor="middle" font-family="var(--font-sub)">Jul</text>
+        <text x="640" y="335" fill="rgba(255,255,255,0.5)" font-size="12" text-anchor="middle" font-family="var(--font-sub)">Aug</text>
+        <text x="770" y="335" fill="rgba(255,255,255,0.5)" font-size="12" text-anchor="middle" font-family="var(--font-sub)">Sep</text>
+
+        <!-- Data points (Y: €0 = 270, each €10K = 60px up, so €40K = 30, -€10K = 330) -->
+        <!-- Bevestigd: Apr -7.4K(314), end Apr +0.1K(269), May +25K(120), Jun +30K(90), Jul +24K(126), Aug +16K(174), Sep +4K(246) -->
+
+        <!-- Bevestigd line (solid green) -->
+        <polyline points="120,314 250,120 380,90 510,126 640,174 770,246"
+          fill="none" stroke="#1B8A4A" stroke-width="2.5" stroke-linejoin="round"/>
+
+        <!-- Pipeline line (dashed green) -->
+        <!-- Pipeline: same Apr/May, Jun +35K(60), Jul +32K(78), Aug +25K(120), Sep +16K(174) -->
+        <polyline points="120,314 250,120 380,60 510,78 640,120 770,174"
+          fill="none" stroke="#1B8A4A" stroke-width="2" stroke-dasharray="8,5" stroke-linejoin="round" opacity="0.5"/>
+
+        <!-- Area fill bevestigd -->
+        <polygon points="120,314 250,120 380,90 510,126 640,174 770,246 770,270 640,270 510,270 380,270 250,270 120,270"
+          fill="url(#greenGrad)" opacity="0.15"/>
+        <defs>
+          <linearGradient id="greenGrad" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#1B8A4A"/>
+            <stop offset="100%" stop-color="#1B8A4A" stop-opacity="0"/>
+          </linearGradient>
+        </defs>
+
+        <!-- Data dots bevestigd -->
+        <circle cx="120" cy="314" r="5" fill="var(--red)"/>
+        <circle cx="250" cy="120" r="5" fill="#1B8A4A"/>
+        <circle cx="380" cy="90" r="5" fill="#1B8A4A"/>
+        <circle cx="510" cy="126" r="5" fill="#1B8A4A"/>
+        <circle cx="640" cy="174" r="5" fill="#D4940A"/>
+        <circle cx="770" cy="246" r="5" fill="#D4940A"/>
+
+        <!-- Value labels bevestigd -->
+        <text x="120" y="304" fill="var(--red)" font-size="12" text-anchor="middle" font-family="var(--font-headline)" font-weight="700">-€7,4K</text>
+        <text x="250" y="108" fill="#1B8A4A" font-size="12" text-anchor="middle" font-family="var(--font-headline)" font-weight="700">+€25K</text>
+        <text x="380" y="78" fill="#1B8A4A" font-size="12" text-anchor="middle" font-family="var(--font-headline)" font-weight="700">+€30K</text>
+        <text x="510" y="114" fill="#1B8A4A" font-size="12" text-anchor="middle" font-family="var(--font-headline)" font-weight="700">+€24K</text>
+        <text x="640" y="162" fill="#D4940A" font-size="12" text-anchor="middle" font-family="var(--font-headline)" font-weight="700">+€16K</text>
+        <text x="770" y="234" fill="#D4940A" font-size="12" text-anchor="middle" font-family="var(--font-headline)" font-weight="700">+€4K</text>
+
+        <!-- Pipeline labels (only where different) -->
+        <text x="380" y="48" fill="rgba(27,138,74,0.5)" font-size="11" text-anchor="middle" font-family="var(--font-headline)" font-weight="700">+€35K</text>
+        <text x="510" y="66" fill="rgba(27,138,74,0.5)" font-size="11" text-anchor="middle" font-family="var(--font-headline)" font-weight="700">+€32K</text>
+        <text x="640" y="108" fill="rgba(27,138,74,0.5)" font-size="11" text-anchor="middle" font-family="var(--font-headline)" font-weight="700">+€25K</text>
+        <text x="770" y="162" fill="rgba(27,138,74,0.5)" font-size="11" text-anchor="middle" font-family="var(--font-headline)" font-weight="700">+€16K</text>
+
+        <!-- NOW marker -->
+        <line x1="120" y1="30" x2="120" y2="320" stroke="rgba(255,255,255,0.1)" stroke-width="1" stroke-dasharray="3,3"/>
+        <text x="120" y="22" fill="rgba(255,255,255,0.3)" font-size="10" text-anchor="middle" font-family="var(--font-sub)">NU</text>
+      </svg>
+    </div>
+
+    <!-- Legend + key takeaway -->
+    <div style="display: flex; gap: 24px; align-items: center; margin-top: 8px;">
+      <div style="display: flex; align-items: center; gap: 6px;"><div style="width: 20px; height: 3px; background: #1B8A4A; border-radius: 2px;"></div><span class="label" style="opacity:0.5;">Bevestigd</span></div>
+      <div style="display: flex; align-items: center; gap: 6px;"><div style="width: 20px; height: 3px; background: #1B8A4A; opacity:0.5; border-radius: 2px; border-top: 2px dashed #1B8A4A;"></div><span class="label" style="opacity:0.5;">Met pipeline</span></div>
+      <div style="display: flex; align-items: center; gap: 6px;"><div style="width: 20px; height: 0; border-top: 2px dashed var(--red); opacity:0.6;"></div><span class="label" style="opacity:0.5;">Break-even</span></div>
+    </div>
+    <div style="display:flex; gap:30px; margin-top: 16px;">
+      <div>
+        <div class="label" style="margin-bottom:4px; opacity:0.4;">Huidige stand</div>
+        <div style="font-family:var(--font-headline); font-weight:700; font-size:1.6rem; color:var(--red);">-€7.400</div>
+        <div style="font-family:var(--font-body); font-size:0.75rem; opacity:0.35;">Kredietfaciliteit: €75K (Rabobank)</div>
+      </div>
+      <div>
+        <div class="label" style="margin-bottom:4px; opacity:0.4;">Openstaand</div>
+        <div style="font-family:var(--font-headline); font-weight:700; font-size:1.6rem; color:white;">€27.142</div>
+        <div style="font-family:var(--font-body); font-size:0.75rem; opacity:0.35;">Waarvan €9,8K achterstallig</div>
+      </div>
+      <div>
+        <div class="label" style="margin-bottom:4px; opacity:0.4;">Piek (mei/jun)</div>
+        <div style="font-family:var(--font-headline); font-weight:700; font-size:1.6rem; color:#1B8A4A;">+€25-30K</div>
+        <div style="font-family:var(--font-body); font-size:0.75rem; opacity:0.35;">Trailing cash van sterke mei</div>
+      </div>
+      <div>
+        <div class="label" style="margin-bottom:4px; opacity:0.4;">Zonder nieuwe deals</div>
+        <div style="font-family:var(--font-headline); font-weight:700; font-size:1.6rem; color:#D4940A;">Sep ≈ €0</div>
+        <div style="font-family:var(--font-body); font-size:0.75rem; opacity:0.35;">~5 maanden runway vanaf mei</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SLIDE: Pipeline -->
+  <div class="slide bg-white" data-slide="13">
+    <div class="subheading" style="color: var(--red);">Pipeline</div>
+    <div class="headline" style="font-size: 3rem; margin-bottom: 20px;">WAT ER AANKOMT</div>
+    <div class="pipeline-item" style="background: rgba(27,138,74,0.06);">
+      <div class="pipeline-name">MER-03 Productiedagen</div>
+      <div class="pipeline-type">Project (mei)</div>
+      <div class="pipeline-value">€3.600</div>
+      <div class="pipeline-prob" style="background: rgba(27,138,74,0.15); color: #1B8A4A;">100%</div>
+    </div>
+    <div class="pipeline-item">
+      <div class="pipeline-name">Heineken — Bierkaarten</div>
+      <div class="pipeline-type">Project</div>
+      <div class="pipeline-value">€20.000</div>
+      <div class="pipeline-prob">50%</div>
+    </div>
+    <div class="pipeline-item">
+      <div class="pipeline-name">Flow Traders</div>
+      <div class="pipeline-type">Project</div>
+      <div class="pipeline-value">€15.000</div>
+      <div class="pipeline-prob">50%</div>
+    </div>
+    <div class="pipeline-item">
+      <div class="pipeline-name">JD Sports</div>
+      <div class="pipeline-type">Project</div>
+      <div class="pipeline-value">€10.000</div>
+      <div class="pipeline-prob">50%</div>
+    </div>
+    <div class="pipeline-item">
+      <div class="pipeline-name">The Fabricant</div>
+      <div class="pipeline-type">Retainer /mnd</div>
+      <div class="pipeline-value">€3.500</div>
+      <div class="pipeline-prob">60%</div>
+    </div>
+    <div class="pipeline-item">
+      <div class="pipeline-name">Socialytix</div>
+      <div class="pipeline-type">Retainer /mnd</div>
+      <div class="pipeline-value">€2.000</div>
+      <div class="pipeline-prob">75%</div>
+    </div>
+    <div class="spacer-sm"></div>
+    <div style="display: flex; gap: 60px;">
+      <div>
+        <div class="label" style="margin-bottom: 6px;">Gewogen eenmalig</div>
+        <div style="font-family: var(--font-headline); font-weight: 700; font-size: 1.8rem;">€26.100</div>
+      </div>
+      <div>
+        <div class="label" style="margin-bottom: 6px;">MRR indien gewonnen</div>
+        <div style="font-family: var(--font-headline); font-weight: 700; font-size: 1.8rem;">€7.500 → €13.000</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SLIDE 10: Conclusie -->
+  <div class="slide bg-red" data-slide="14" style="padding: 60px 80px;">
+    <div class="headline-large" style="font-size: 4.5rem; margin-bottom: 30px;">WAT DIT<br>BETEKENT.</div>
+    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 40px; max-width: 1000px;">
+      <div>
+        <div style="font-family:var(--font-sub); font-weight:700; font-size:0.75rem; text-transform:uppercase; letter-spacing:0.06em; opacity:0.5; margin-bottom:10px;">Nu — april & mei</div>
+        <div style="font-family:var(--font-body); font-size:1.05rem; line-height:1.7; margin-bottom: 20px;">
+          <strong>We zitten goed.</strong> €71K omzet in twee maanden, +€42K resultaat, gezonde marges. Het bewijs dat ons model werkt — maar alleen als we op capaciteit draaien.
+        </div>
+        <div style="font-family:var(--font-sub); font-weight:700; font-size:0.75rem; text-transform:uppercase; letter-spacing:0.06em; opacity:0.5; margin-bottom:10px;">Het risico — juni</div>
+        <div style="font-family:var(--font-body); font-size:1.05rem; line-height:1.7;">
+          <strong>Juni is het kantelpunt.</strong> Zonder nieuwe deals draaien we verlies. De komende 6 weken bepalen of we doorgroeien of terugvallen. Amé moet vol op sales — dat kan alleen als Sef productie overneemt.
+        </div>
+      </div>
+      <div>
+        <div style="font-family:var(--font-sub); font-weight:700; font-size:0.75rem; text-transform:uppercase; letter-spacing:0.06em; opacity:0.5; margin-bottom:10px;">De hefboom — Sef</div>
+        <div style="font-family:var(--font-body); font-size:1.05rem; line-height:1.7; margin-bottom: 20px;">
+          <strong>Sef lost drie problemen tegelijk op.</strong> Zoë's overbelasting daalt, Lizzy's wachttijd verdwijnt, en Amé stapt uit productie. Revenue ceiling stijgt van €40K naar €51K per maand — bij dezelfde vaste kosten. Freelance = maandelijks opzegbaar, minimaal risico.
+        </div>
+        <div style="font-family:var(--font-sub); font-weight:700; font-size:0.75rem; text-transform:uppercase; letter-spacing:0.06em; opacity:0.5; margin-bottom:10px;">De route — MRR opbouwen</div>
+        <div style="font-family:var(--font-body); font-size:1.05rem; line-height:1.7;">
+          <strong>Van €7.500 naar €13.000 MRR</strong> als Socialytix en Fabricant binnenkomen. Dat dekt 66% van onze structurele kosten — waardoor we minder afhankelijk worden van eenmalige projecten en ruimte krijgen om selectiever te zijn.
+        </div>
+      </div>
+    </div>
+    <div style="border-top: 2px solid rgba(0,0,0,0.15); margin-top: 28px; padding-top: 16px; max-width: 1000px;">
+      <div style="font-family:var(--font-body); font-size:1.1rem; line-height:1.6; font-weight:600;">
+        Conclusie: we hebben momentum, bewezen marges, en een duidelijke bottleneck. De investering in Sef is de kleinste stap met de grootste impact. Alles wat we vandaag bespreken draait om één vraag: <em>hoe zorgen we dat juni geen gat wordt, maar een springplank?</em>
+      </div>
+    </div>
+  </div>
+
+  <!-- Targets vs realiteit -->
+  <div class="slide bg-white" data-slide="15" style="padding: 60px 80px;">
+    <div class="subheading" style="color: var(--red);">Business Plan 2026</div>
+    <div class="headline" style="font-size: 3rem; margin-bottom: 24px;">TARGETS VS REALITEIT</div>
+    <div style="font-family:var(--font-body); font-size:0.85rem; opacity:0.5; margin-top:-16px; margin-bottom:20px;">Januari – mei 2026 (5/12 maanden) &nbsp;|&nbsp; Targets evenredig uit jaarplan</div>
+
+    <table class="data-table" style="max-width: 960px;">
+      <thead>
+        <tr>
+          <th>KPI</th>
+          <th class="right">Target jan–mei</th>
+          <th class="right">Realisatie</th>
+          <th class="right">%</th>
+          <th class="right">Target jaar</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Omzet</strong></td>
+          <td class="right">€300K</td>
+          <td class="right">€130,5K</td>
+          <td class="right" style="color: #D4940A;">44%</td>
+          <td class="right" style="opacity:0.4;">€720K</td>
+        </tr>
+        <tr>
+          <td><strong>MRR</strong> <span style="opacity:0.4; font-size:0.8rem;">(eind mei)</span></td>
+          <td class="right">€21K /mnd</td>
+          <td class="right">€7,5K /mnd</td>
+          <td class="right" style="color: var(--red);">36%</td>
+          <td class="right" style="opacity:0.4;">€50K /mnd</td>
+        </tr>
+        <tr>
+          <td><strong>Brutomarge</strong></td>
+          <td class="right">&gt;70%</td>
+          <td class="right">~41% <span style="opacity:0.4; font-size:0.8rem;">(feb–apr)</span></td>
+          <td class="right" style="color: var(--red);">—</td>
+          <td class="right" style="opacity:0.4;">&gt;70%</td>
+        </tr>
+        <tr>
+          <td><strong>Pipeline</strong></td>
+          <td class="right">€75K</td>
+          <td class="right">€55K</td>
+          <td class="right" style="color: #D4940A;">73%</td>
+          <td class="right" style="opacity:0.4;">€180K</td>
+        </tr>
+        <tr>
+          <td><strong>Inbound leads</strong></td>
+          <td class="right">15+ /mnd</td>
+          <td class="right">4–8 /mnd</td>
+          <td class="right" style="color: #D4940A;">~40%</td>
+          <td class="right" style="opacity:0.4;">15+ /mnd</td>
+        </tr>
+        <tr>
+          <td><strong>Audience</strong></td>
+          <td class="right">29K</td>
+          <td class="right">—</td>
+          <td class="right" style="opacity:0.4;">—</td>
+          <td class="right" style="opacity:0.4;">70K</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div style="font-family:var(--font-body); font-size:0.8rem; opacity:0.4; margin-top:8px; max-width:960px;">Jan–apr realisatie + mei bevestigd werk (€47,5K). Brutomarge excl. januari (facturatie-gat).</div>
+
+    <div style="display:flex; gap:16px; margin-top:18px; max-width:960px;">
+      <div style="flex:1; padding:14px 18px; background:rgba(27,138,74,0.08); border-left:3px solid #1B8A4A; border-radius:0 6px 6px 0;">
+        <div style="font-family:var(--font-body); font-size:0.9rem; line-height:1.6;">
+          <strong style="color:#1B8A4A;">Pipeline en omzetgroei zichtbaar.</strong> Mei wordt de sterkste maand tot nu toe. Het werk komt binnen — het gat zit in structurele retainers en schaal.
+        </div>
+      </div>
+      <div style="flex:1; padding:14px 18px; background:rgba(232,35,14,0.06); border-left:3px solid var(--red); border-radius:0 6px 6px 0;">
+        <div style="font-family:var(--font-body); font-size:0.9rem; line-height:1.6;">
+          <strong style="color:var(--red);">MRR &amp; inbound: de structurele gaten.</strong> Zonder retainers en marketing halen we de jaartargets niet. <strong>Vraag: herzien we de targets of houden we het ambitieniveau?</strong>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Discussievragen financieel blok -->
+  <div class="slide bg-black" data-slide="16" style="padding: 60px 80px;">
+    <div class="subheading" style="color: var(--red);">Afsluiting blok 01</div>
+    <div class="headline" style="font-size: 3.5rem; margin-bottom: 36px;">TE BEANTWOORDEN.</div>
+
+    <div style="display: flex; flex-direction: column; gap: 30px; max-width: 800px;">
+
+      <div style="padding: 20px 24px; border-left: 3px solid var(--red); background: rgba(232,35,14,0.06); border-radius: 0 8px 8px 0;">
+        <div style="font-family:var(--font-sub); font-weight:700; font-size:0.7rem; text-transform:uppercase; letter-spacing:0.06em; opacity:0.4; margin-bottom:8px;">Salarissen DGA's</div>
+        <div style="font-family:var(--font-body); font-size:1.15rem; line-height:1.7; color:rgba(255,255,255,0.85);">€39K/jaar p.p. vs €56K gebruikelijk loon. Bij welke bankstand en MRR is verhoging verantwoord? Wat is het doel voor eind 2026?</div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Section divider: Groei -->
+  <div class="slide bg-black" data-slide="17">
+    <div class="headline-large" style="color: var(--red);">02</div>
+    <div class="headline" style="font-size: 3.5rem;">GROEI &<br>POSITIONERING</div>
+  </div
+
+<!-- SLIDE: De Overtuiging -->
+  <div class="slide bg-black" data-slide="18" style="padding: 60px 80px;">
+    <div class="subheading" style="color: var(--red);">Hoe we groeien</div>
+    <div class="headline" style="font-size: 3rem; margin-bottom: 36px;">DE ROUTE.</div>
+
+    <div style="display:flex; max-width:960px; gap:0;">
+
+      <!-- Timeline left column -->
+      <div style="display:flex; flex-direction:column; align-items:center; width:28px; flex-shrink:0; padding-top:6px;">
+        <!-- Dot 1 active -->
+        <div style="width:14px; height:14px; background:var(--red); border-radius:50%;"></div>
+        <div style="width:2px; flex:1; background:linear-gradient(to bottom, var(--red), var(--red));"></div>
+        <!-- Dot 2 -->
+        <div style="width:14px; height:14px; background:var(--red); border-radius:50%;"></div>
+        <div style="width:2px; flex:1; background:linear-gradient(to bottom, var(--red), var(--red));"></div>
+        <!-- Dot 3 -->
+        <div style="width:14px; height:14px; background:var(--red); border-radius:50%;"></div>
+        <div style="width:2px; flex:1; background:linear-gradient(to bottom, var(--red), rgba(232,35,14,0.4));"></div>
+        <!-- Dot 4 -->
+        <div style="width:14px; height:14px; background:var(--red); border-radius:50%;"></div>
+        <div style="width:2px; flex:1; background:linear-gradient(to bottom, rgba(232,35,14,0.4), rgba(232,35,14,0.2));"></div>
+        <!-- Dot 5 -->
+        <div style="width:14px; height:14px; background:var(--red); opacity:0.5; border-radius:50%;"></div>
+        <div style="width:2px; flex:1; background:linear-gradient(to bottom, rgba(232,35,14,0.2), rgba(232,35,14,0.1));"></div>
+        <!-- Dot 6 -->
+        <div style="width:14px; height:14px; border:2px solid rgba(232,35,14,0.3); border-radius:50%;"></div>
+      </div>
+
+      <!-- Content right column -->
+      <div style="display:flex; flex-direction:column; gap:0; flex:1; margin-left:20px;">
+
+        <!-- Step 1 -->
+        <div style="flex:1; display:flex; align-items:flex-start; gap:16px; padding:0 0 20px 0;">
+          <div style="flex:1;">
+            <div style="display:flex; align-items:baseline; gap:10px; margin-bottom:4px;">
+              <span style="font-family:var(--font-headline); font-weight:700; font-size:1.3rem; color:white;">Brand story finaliseren</span>
+              <span style="font-family:var(--font-sub); font-size:0.7rem; text-transform:uppercase; letter-spacing:0.06em; color:var(--red); font-weight:700;">17 april</span>
+            </div>
+            <div style="font-family:var(--font-body); font-size:0.88rem; line-height:1.6; opacity:0.5;">Concept ligt er. Knopen doorhakken op de heidag: wie zijn we, voor wie, waarom wij.</div>
+          </div>
+        </div>
+
+        <!-- Step 2 -->
+        <div style="flex:1; display:flex; align-items:flex-start; gap:16px; padding:0 0 20px 0;">
+          <div style="flex:1;">
+            <div style="display:flex; align-items:baseline; gap:10px; margin-bottom:4px;">
+              <span style="font-family:var(--font-headline); font-weight:700; font-size:1.3rem; color:white;">Website &amp; identity quick fix</span>
+              <span style="font-family:var(--font-sub); font-size:0.7rem; text-transform:uppercase; letter-spacing:0.06em; color:var(--red); font-weight:700;">20–26 apr</span>
+            </div>
+            <div style="font-family:var(--font-body); font-size:0.88rem; line-height:1.6; opacity:0.5;">Huidige website updaten (Amé schrijft, Zoë voert uit in avonden). Visual identity opfrissen. Geen extern budget nodig.</div>
+          </div>
+        </div>
+
+        <!-- Step 3 -->
+        <div style="flex:1; display:flex; align-items:flex-start; gap:16px; padding:0 0 20px 0;">
+          <div style="flex:1;">
+            <div style="display:flex; align-items:baseline; gap:10px; margin-bottom:4px;">
+              <span style="font-family:var(--font-headline); font-weight:700; font-size:1.3rem; color:white;">Marketing plan &amp; start posten</span>
+              <span style="font-family:var(--font-sub); font-size:0.7rem; text-transform:uppercase; letter-spacing:0.06em; color:var(--red); font-weight:700;">27 apr – 3 mei</span>
+            </div>
+            <div style="font-family:var(--font-body); font-size:0.88rem; line-height:1.6; opacity:0.5;">Beginnen met posten. Marketing plan parallel uitwerken. Cases publiceren (Heineken, Bol, Stëlz). PR activeren.</div>
+          </div>
+        </div>
+
+        <!-- Step 4 -->
+        <div style="flex:1; display:flex; align-items:flex-start; gap:16px; padding:0 0 20px 0;">
+          <div style="flex:1;">
+            <div style="display:flex; align-items:baseline; gap:10px; margin-bottom:4px;">
+              <span style="font-family:var(--font-headline); font-weight:700; font-size:1.3rem; color:white;">Sales plan &amp; outbound starten</span>
+              <span style="font-family:var(--font-sub); font-size:0.7rem; text-transform:uppercase; letter-spacing:0.06em; color:var(--red); font-weight:700;">4–10 mei</span>
+            </div>
+            <div style="font-family:var(--font-body); font-size:0.88rem; line-height:1.6; opacity:0.5;">Sales plan opstellen. Outbound starten — brand story staat, eerste cases zijn live. Retainers actief pitchen.</div>
+          </div>
+        </div>
+
+        <!-- Step 5 -->
+        <div style="flex:1; display:flex; align-items:flex-start; gap:16px; padding:0 0 20px 0;">
+          <div style="flex:1;">
+            <div style="display:flex; align-items:baseline; gap:10px; margin-bottom:4px;">
+              <span style="font-family:var(--font-headline); font-weight:700; font-size:1.3rem; color:white;">Nieuwe website &amp; cases maken</span>
+              <span style="font-family:var(--font-sub); font-size:0.7rem; text-transform:uppercase; letter-spacing:0.06em; color:var(--red); font-weight:700;">Mei – juni</span>
+            </div>
+            <div style="font-family:var(--font-body); font-size:0.88rem; line-height:1.6; opacity:0.5;">Volledige website rebuild. Cases uitwerken en publiceren. Fundament voor schaalbare groei.</div>
+          </div>
+        </div>
+
+        <!-- Step 6 (open) -->
+        <div style="flex:1; display:flex; align-items:flex-start; gap:16px; padding:0;">
+          <div style="flex:1;">
+            <div style="display:flex; align-items:baseline; gap:10px;">
+              <span style="font-family:var(--font-headline); font-weight:700; font-size:1.3rem; color:white; opacity:0.3;">Schalen</span>
+              <span style="font-family:var(--font-sub); font-size:0.7rem; text-transform:uppercase; letter-spacing:0.06em; opacity:0.2;">H2 2026</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- Parallel track -->
+    <div style="margin-top:28px; padding:12px 18px; background:rgba(27,138,74,0.08); border-left:3px solid #1B8A4A; border-radius:0 6px 6px 0; max-width:960px;">
+      <div style="font-family:var(--font-body); font-size:0.88rem; line-height:1.5;">
+        <strong style="color:#1B8A4A;">Doorlopend: warme leads converteren.</strong> FlowTraders, Fabricant, Socialytix, Heineken opvolgen. Juni-omzet veiligstellen. Dit wacht niet.
+      </div>
+    </div>
+  </div>
+
+  <!-- SLIDE: De Overtuiging -->
+  <div class="slide bg-black" data-slide="19" style="padding: 60px 80px;">
+    <div class="subheading" style="color: var(--red);">Brand Story</div>
+    <div class="headline" style="font-size: 2.8rem; margin-bottom: 12px;">DE OVERTUIGING.</div>
+    <div class="divider" style="background: var(--red); opacity:1;"></div>
+
+    <div style="max-width:820px;">
+      <div style="font-family:var(--font-body); font-size:0.8rem; text-transform:uppercase; letter-spacing:0.08em; color:var(--red); margin-bottom:8px;">Kernovertuiging</div>
+      <div style="font-family:var(--font-headline); font-weight:700; font-size:1.5rem; color:white; line-height:1.4; margin-bottom:28px;">
+        Creativity just entered a new era.<br>Most brands haven't realised it yet.
+      </div>
+
+      <div style="font-family:var(--font-body); font-size:0.8rem; text-transform:uppercase; letter-spacing:0.08em; color:var(--red); margin-bottom:8px;">Brand Statement</div>
+      <div style="font-family:var(--font-headline); font-weight:700; font-size:1.8rem; color:white; line-height:1.3; margin-bottom:28px;">
+        Everyone added AI to their process.<br>Nobody changed their thinking.
+      </div>
+
+      <div style="font-family:var(--font-body); font-size:1rem; line-height:1.8; color:rgba(255,255,255,0.55); margin-bottom:20px;">
+        De meeste bureaus doen hetzelfde als tien jaar geleden. Dezelfde briefings, dezelfde timelines, dezelfde compromissen. Ze hebben AI toegevoegd als tool. Ze hebben het systeem niet veranderd.
+      </div>
+      <div style="font-family:var(--font-body); font-size:1rem; line-height:1.8; color:rgba(255,255,255,0.85);">
+        Wij wel. We hebben een nieuw systeem gebouwd vanuit scratch. En toen zijn we de toekomst ingestapt waar we in geloofden. <strong style="color:white;">We are already there.</strong>
+      </div>
+    </div>
+
+    <div style="margin-top:28px; padding:14px 18px; border-left:3px solid var(--red); max-width:820px;">
+      <div style="font-family:var(--font-body); font-size:0.95rem; color:white; line-height:1.5;">
+        We make work that could not have existed before. And once a brand has seen it, they never look back.
+      </div>
+    </div>
+  </div>
+
+<div class="slide bg-white" data-slide="20" style="padding: 60px 80px;">
+    <div class="subheading" style="color: var(--red);">De Categorie</div>
+    <div class="headline" style="font-size: 3.2rem; color: var(--black); margin-bottom: 8px;">EXPANDED<br>CREATIVE.</div>
+    <div style="font-family:var(--font-body); font-size:1rem; line-height:1.7; color:rgba(10,10,10,0.6); max-width:720px; margin-bottom:32px;">
+      Niet AI-generated content. Niet traditionele campagnes. Expanded Creative is wat er ontstaat als menselijke visie, smaak en vakmanschap samenkomen met wat AI mogelijk maakt. Een nieuw type creativiteit dat niet had kunnen bestaan zonder deze combinatie. HAI heeft deze categorie uitgevonden. HAI bezit haar.
+    </div>
+
+    <!-- Tagline kandidaten -->
+    <div style="display:flex; gap:20px; max-width:720px; margin-bottom:32px;">
+      <div style="flex:1; padding:20px; border:2px solid var(--black); border-radius:8px;">
+        <div style="font-family:var(--font-sub); font-size:0.7rem; text-transform:uppercase; letter-spacing:0.06em; opacity:0.4; margin-bottom:8px;">Tagline</div>
+        <div style="font-family:var(--font-headline); font-weight:700; font-size:1.6rem; color:var(--black);">Creativity, expanded.</div>
+        <div style="font-family:var(--font-body); font-size:0.82rem; line-height:1.6; opacity:0.5; margin-top:8px;">De komma pauzeert voor het kernwoord. Voelt als een ontdekking. Werkt onder de naam.</div>
+      </div>
+      <div style="flex:1; padding:20px; border:2px solid var(--black); border-radius:8px;">
+        <div style="font-family:var(--font-sub); font-size:0.7rem; text-transform:uppercase; letter-spacing:0.06em; opacity:0.4; margin-bottom:8px;">Categorie</div>
+        <div style="font-family:var(--font-headline); font-weight:700; font-size:1.6rem; color:var(--black);">Expanded Creative.</div>
+        <div style="font-family:var(--font-body); font-size:0.82rem; line-height:1.6; opacity:0.5; margin-top:8px;">Zwaarder. Meer als categorienaam. Claimt een nieuwe categorie naast het logo.</div>
+      </div>
+    </div>
+
+    <!-- Vocabulaire -->
+    <div style="font-family:var(--font-sub); font-size:0.7rem; text-transform:uppercase; letter-spacing:0.06em; opacity:0.4; margin-bottom:10px;">HAI Vocabulaire</div>
+    <div style="display:flex; flex-wrap:wrap; gap:8px; max-width:720px;">
+      <span style="font-family:var(--font-body); font-size:0.85rem; padding:6px 14px; background:var(--black); color:white; border-radius:20px;">Expanded Creative</span>
+      <span style="font-family:var(--font-body); font-size:0.85rem; padding:6px 14px; background:var(--black); color:white; border-radius:20px;">Creative Expansion</span>
+      <span style="font-family:var(--font-body); font-size:0.85rem; padding:6px 14px; background:var(--black); color:white; border-radius:20px;">Frontier Brands</span>
+      <span style="font-family:var(--font-body); font-size:0.85rem; padding:6px 14px; background:var(--black); color:white; border-radius:20px;">Human-expanded</span>
+      <span style="font-family:var(--font-body); font-size:0.85rem; padding:6px 14px; background:var(--black); color:white; border-radius:20px;">Already there</span>
+      <span style="font-family:var(--font-body); font-size:0.85rem; padding:6px 14px; background:var(--black); color:white; border-radius:20px;">The slow fade</span>
+      <span style="font-family:var(--font-body); font-size:0.85rem; padding:6px 14px; background:var(--black); color:white; border-radius:20px;">Multiply</span>
+    </div>
+
+    <div style="margin-top:24px; padding:12px 18px; background:rgba(232,35,14,0.06); border-left:3px solid var(--red); border-radius:0 6px 6px 0; max-width:720px;">
+      <div style="font-family:var(--font-body); font-size:0.88rem; line-height:1.5; color:var(--black);">
+        <strong>Heidag-besluit:</strong> Tagline finaliseren — Creativity, expanded of Expanded Creative?
+      </div>
+    </div>
+  </div>
+
+  <!-- SLIDE: De Positionering -->
+  <div class="slide bg-black" data-slide="21" style="padding: 60px 80px;">
+    <div class="subheading" style="color: var(--red);">Positionering</div>
+    <div class="headline" style="font-size: 2.6rem; margin-bottom: 8px;">VOOR WIE. WAARTEGEN.</div>
+    <div class="divider" style="background: var(--red); opacity:1;"></div>
+
+    <div style="display:flex; gap:28px; max-width:920px; margin-bottom:24px;">
+      <!-- Voor wie -->
+      <div style="flex:1;">
+        <div style="font-family:var(--font-sub); font-size:0.7rem; text-transform:uppercase; letter-spacing:0.06em; color:var(--red); margin-bottom:12px; font-weight:700;">Frontier Brands</div>
+        <div style="font-family:var(--font-body); font-size:0.95rem; line-height:1.8; color:rgba(255,255,255,0.7);">
+          Merken die weten dat hun beste creatieve werk nog voor hen ligt. Die voelen dat de wereld sneller verandert dan hun content. Die begrijpen dat safe geen strategie is.
+        </div>
+        <div style="margin-top:16px; font-family:var(--font-body); font-size:0.85rem; line-height:1.8; opacity:0.4;">
+          De CMO die wakker ligt omdat de content nooit goed genoeg voelt.<br>
+          De creative director die het plafond voelt.<br>
+          De growth lead die weet dat creative het verschil maakt.
+        </div>
+      </div>
+
+      <!-- Divider -->
+      <div style="width:1px; background:rgba(255,255,255,0.1);"></div>
+
+      <!-- Waartegen -->
+      <div style="flex:1;">
+        <div style="font-family:var(--font-sub); font-size:0.7rem; text-transform:uppercase; letter-spacing:0.06em; color:var(--red); margin-bottom:12px; font-weight:700;">Het oude systeem</div>
+        <div style="font-family:var(--font-body); font-size:0.95rem; line-height:1.8; color:rgba(255,255,255,0.7);">
+          Dezelfde briefings. Dezelfde timelines. Dezelfde afwegingen tussen kwaliteit en snelheid. Bureaus die AI als gereedschap hebben toegevoegd maar het oude denken hebben bewaard.
+        </div>
+        <div style="margin-top:16px; font-family:var(--font-body); font-size:0.85rem; line-height:1.8; opacity:0.4;">
+          Safe creative die stil verdwijnt.<br>
+          De overtuiging dat kwaliteit en snelheid niet samen kunnen.<br>
+          Creativiteit en performance als twee aparte werelden.
+        </div>
+      </div>
+    </div>
+
+    <!-- Twee aanbodlijnen -->
+    <div style="display:flex; gap:16px; max-width:920px;">
+      <div style="flex:1; padding:18px 20px; background:rgba(232,35,14,0.1); border-radius:8px;">
+        <div style="font-family:var(--font-headline); font-weight:700; font-size:1.1rem; color:white; margin-bottom:6px;">Campaign Studio</div>
+        <div style="font-family:var(--font-body); font-size:0.85rem; opacity:0.6; line-height:1.5;">Campagnes die opvallen. Hero content. Brand world building. Projectmatig.</div>
+      </div>
+      <div style="flex:1; padding:18px 20px; background:rgba(232,35,14,0.1); border-radius:8px;">
+        <div style="font-family:var(--font-headline); font-weight:700; font-size:1.1rem; color:white; margin-bottom:6px;">Performance Engine</div>
+        <div style="font-family:var(--font-body); font-size:0.85rem; opacity:0.6; line-height:1.5;">Ads die schalen. AI-powered productie. Data-gedreven iteratie. Retainers.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SLIDE: Tone of Voice & Taal -->
+  <div class="slide bg-white" data-slide="22" style="padding: 60px 80px;">
+    <div class="subheading" style="color: var(--red);">Hoe HAI klinkt</div>
+    <div class="headline" style="font-size: 2.8rem; color: var(--black); margin-bottom: 28px;">TONE OF VOICE.</div>
+
+    <div style="display:grid; grid-template-columns:1fr 1fr; gap:16px 28px; max-width:880px; margin-bottom:28px;">
+      <div style="padding:16px 18px; background:rgba(10,10,10,0.04); border-radius:8px;">
+        <div style="font-family:var(--font-headline); font-weight:700; font-size:1rem; color:var(--black); margin-bottom:4px;">Confident, not arrogant</div>
+        <div style="font-family:var(--font-body); font-size:0.82rem; opacity:0.5; line-height:1.5;">Boldere claims. Nooit naar beneden slaan. Stelt waarheden vast, valt niet aan.</div>
+      </div>
+      <div style="padding:16px 18px; background:rgba(10,10,10,0.04); border-radius:8px;">
+        <div style="font-family:var(--font-headline); font-weight:700; font-size:1rem; color:var(--black); margin-bottom:4px;">Forward-looking, not futuristic</div>
+        <div style="font-family:var(--font-body); font-size:0.82rem; opacity:0.5; line-height:1.5;">Geen hype of sci-fi. Wat nu mogelijk is, vandaag, met het juiste denken.</div>
+      </div>
+      <div style="padding:16px 18px; background:rgba(10,10,10,0.04); border-radius:8px;">
+        <div style="font-family:var(--font-headline); font-weight:700; font-size:1rem; color:var(--black); margin-bottom:4px;">Specific, not vague</div>
+        <div style="font-family:var(--font-body); font-size:0.82rem; opacity:0.5; line-height:1.5;">Geen lege beloften. Elke claim onderbouwd met werk.</div>
+      </div>
+      <div style="padding:16px 18px; background:rgba(10,10,10,0.04); border-radius:8px;">
+        <div style="font-family:var(--font-headline); font-weight:700; font-size:1rem; color:var(--black); margin-bottom:4px;">Mature &amp; grounded</div>
+        <div style="font-family:var(--font-body); font-size:0.82rem; opacity:0.5; line-height:1.5;">Geen startup energie. Geen uitroeptekens. Zelfverzekerd, gevestigd.</div>
+      </div>
+    </div>
+
+    <!-- Signature phrases -->
+    <div style="font-family:var(--font-sub); font-size:0.7rem; text-transform:uppercase; letter-spacing:0.08em; opacity:0.4; margin-bottom:10px;">Signature Phrases</div>
+    <div style="display:grid; grid-template-columns:1fr 1fr; gap:6px 28px; max-width:880px;">
+      <div style="font-family:var(--font-body); font-size:0.88rem; color:var(--black); line-height:1.6; padding:4px 0; border-bottom:1px solid rgba(10,10,10,0.06);">
+        <span style="opacity:0.35; font-size:0.75rem; margin-right:6px;">positie</span> We are already there.
+      </div>
+      <div style="font-family:var(--font-body); font-size:0.88rem; color:var(--black); line-height:1.6; padding:4px 0; border-bottom:1px solid rgba(10,10,10,0.06);">
+        <span style="opacity:0.35; font-size:0.75rem; margin-right:6px;">uitnodiging</span> For brands bold enough to meet us there.
+      </div>
+      <div style="font-family:var(--font-body); font-size:0.88rem; color:var(--black); line-height:1.6; padding:4px 0; border-bottom:1px solid rgba(10,10,10,0.06);">
+        <span style="opacity:0.35; font-size:0.75rem; margin-right:6px;">waarschuwing</span> Safe is not a strategy. It is a slow fade.
+      </div>
+      <div style="font-family:var(--font-body); font-size:0.88rem; color:var(--black); line-height:1.6; padding:4px 0; border-bottom:1px solid rgba(10,10,10,0.06);">
+        <span style="opacity:0.35; font-size:0.75rem; margin-right:6px;">belofte</span> We make work that could not have existed before.
+      </div>
+      <div style="font-family:var(--font-body); font-size:0.88rem; color:var(--black); line-height:1.6; padding:4px 0; border-bottom:1px solid rgba(10,10,10,0.06);">
+        <span style="opacity:0.35; font-size:0.75rem; margin-right:6px;">resultaat</span> Once a brand has seen it, they never look back.
+      </div>
+      <div style="font-family:var(--font-body); font-size:0.88rem; color:var(--black); line-height:1.6; padding:4px 0; border-bottom:1px solid rgba(10,10,10,0.06);">
+        <span style="opacity:0.35; font-size:0.75rem; margin-right:6px;">klant</span> The brands that find us are the ones that feel it too.
+      </div>
+    </div>
+
+    <div style="margin-top:20px; font-family:var(--font-body); font-size:0.82rem; opacity:0.35; max-width:880px; line-height:1.5;">
+      Nooit: AI jargon, gedachtestreepjes, staccato zinnen, uitroeptekens, "next generation", "cutting-edge", "game-changing", "disrupting".
+    </div>
+  </div>
+
+  <!-- SLIDE: Wat er staat & wat er mist -->
+  <div class="slide bg-black" data-slide="23" style="padding: 60px 80px;">
+    <div class="subheading" style="color: var(--red);">Status</div>
+    <div class="headline" style="font-size: 2.8rem; margin-bottom: 28px;">WAT ER STAAT.<br>WAT ER MIST.</div>
+
+    <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px 24px; max-width:860px;">
+
+      <div style="display:flex; align-items:flex-start; gap:10px; padding:8px 0;">
+        <div style="width:20px; height:20px; background:#1B8A4A; border-radius:50%; display:flex; align-items:center; justify-content:center; flex-shrink:0; margin-top:2px;">
+          <span style="color:white; font-size:0.7rem; font-weight:700;">✓</span>
+        </div>
+        <div>
+          <div style="font-family:var(--font-headline); font-weight:700; font-size:0.95rem; color:white;">Kernovertuiging &amp; brand statement</div>
+          <div style="font-family:var(--font-body); font-size:0.78rem; opacity:0.4;">Definitief vastgesteld.</div>
+        </div>
+      </div>
+
+      <div style="display:flex; align-items:flex-start; gap:10px; padding:8px 0;">
+        <div style="width:20px; height:20px; background:#1B8A4A; border-radius:50%; display:flex; align-items:center; justify-content:center; flex-shrink:0; margin-top:2px;">
+          <span style="color:white; font-size:0.7rem; font-weight:700;">✓</span>
+        </div>
+        <div>
+          <div style="font-family:var(--font-headline); font-weight:700; font-size:0.95rem; color:white;">Brand story</div>
+          <div style="font-family:var(--font-body); font-size:0.78rem; opacity:0.4;">Geschreven en goedgekeurd.</div>
+        </div>
+      </div>
+
+      <div style="display:flex; align-items:flex-start; gap:10px; padding:8px 0;">
+        <div style="width:20px; height:20px; background:#1B8A4A; border-radius:50%; display:flex; align-items:center; justify-content:center; flex-shrink:0; margin-top:2px;">
+          <span style="color:white; font-size:0.7rem; font-weight:700;">✓</span>
+        </div>
+        <div>
+          <div style="font-family:var(--font-headline); font-weight:700; font-size:0.95rem; color:white;">Categorie: Expanded Creative</div>
+          <div style="font-family:var(--font-body); font-size:0.78rem; opacity:0.4;">Nieuwe categorie gedefinieerd. Vocabulaire staat.</div>
+        </div>
+      </div>
+
+      <div style="display:flex; align-items:flex-start; gap:10px; padding:8px 0;">
+        <div style="width:20px; height:20px; background:#1B8A4A; border-radius:50%; display:flex; align-items:center; justify-content:center; flex-shrink:0; margin-top:2px;">
+          <span style="color:white; font-size:0.7rem; font-weight:700;">✓</span>
+        </div>
+        <div>
+          <div style="font-family:var(--font-headline); font-weight:700; font-size:0.95rem; color:white;">Tone of voice &amp; touchpoints</div>
+          <div style="font-family:var(--font-body); font-size:0.78rem; opacity:0.4;">Principes, signature phrases, vertalingen per kanaal.</div>
+        </div>
+      </div>
+
+      <div style="display:flex; align-items:flex-start; gap:10px; padding:8px 0;">
+        <div style="width:20px; height:20px; background:#1B8A4A; border-radius:50%; display:flex; align-items:center; justify-content:center; flex-shrink:0; margin-top:2px;">
+          <span style="color:white; font-size:0.7rem; font-weight:700;">✓</span>
+        </div>
+        <div>
+          <div style="font-family:var(--font-headline); font-weight:700; font-size:0.95rem; color:white;">Positionering &amp; aanbod</div>
+          <div style="font-family:var(--font-body); font-size:0.78rem; opacity:0.4;">Campaign Studio + Performance Engine. ICP helder.</div>
+        </div>
+      </div>
+
+      <!-- Open items -->
+      <div style="display:flex; align-items:flex-start; gap:10px; padding:8px 0;">
+        <div style="width:20px; height:20px; border:2px solid var(--red); border-radius:50%; flex-shrink:0; margin-top:2px;"></div>
+        <div>
+          <div style="font-family:var(--font-headline); font-weight:700; font-size:0.95rem; color:white;">Tagline finaliseren</div>
+          <div style="font-family:var(--font-body); font-size:0.78rem; opacity:0.4;">Creativity, expanded vs Expanded Creative. Besluit nemen.</div>
+        </div>
+      </div>
+
+      <div style="display:flex; align-items:flex-start; gap:10px; padding:8px 0;">
+        <div style="width:20px; height:20px; border:2px solid var(--red); border-radius:50%; flex-shrink:0; margin-top:2px;"></div>
+        <div>
+          <div style="font-family:var(--font-headline); font-weight:700; font-size:0.95rem; color:white;">Visual identity</div>
+          <div style="font-family:var(--font-body); font-size:0.78rem; opacity:0.4;">Past huidige visuele wereld bij Expanded Creative?</div>
+        </div>
+      </div>
+
+      <div style="display:flex; align-items:flex-start; gap:10px; padding:8px 0;">
+        <div style="width:20px; height:20px; border:2px solid var(--red); border-radius:50%; flex-shrink:0; margin-top:2px;"></div>
+        <div>
+          <div style="font-family:var(--font-headline); font-weight:700; font-size:0.95rem; color:white;">Website copy &amp; build</div>
+          <div style="font-family:var(--font-body); font-size:0.78rem; opacity:0.4;">Homepage bijna klaar. Studio &amp; Engine pagina's nog schrijven.</div>
+        </div>
+      </div>
+
+      <div style="display:flex; align-items:flex-start; gap:10px; padding:8px 0;">
+        <div style="width:20px; height:20px; border:2px solid var(--red); border-radius:50%; flex-shrink:0; margin-top:2px;"></div>
+        <div>
+          <div style="font-family:var(--font-headline); font-weight:700; font-size:0.95rem; color:white;">Content &amp; sales strategie</div>
+          <div style="font-family:var(--font-body); font-size:0.78rem; opacity:0.4;">Contentkalender, outreach berichten per ICP.</div>
+        </div>
+      </div>
+
+      <div style="display:flex; align-items:flex-start; gap:10px; padding:8px 0;">
+        <div style="width:20px; height:20px; border:2px solid var(--red); border-radius:50%; flex-shrink:0; margin-top:2px;"></div>
+        <div>
+          <div style="font-family:var(--font-headline); font-weight:700; font-size:0.95rem; color:white;">PR &amp; authority building</div>
+          <div style="font-family:var(--font-body); font-size:0.78rem; opacity:0.4;">Pitch angles, publicaties, roundtable plannen.</div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Section divider Blok 03 -->
+  <div class="slide bg-black" data-slide="24">
+    <div class="headline-large" style="color: var(--red);">03</div>
+    <div class="headline" style="font-size: 3.5rem;">OPERATIE &<br>BESLUITEN</div>
+  </div>
+
+  <!-- SLIDE: Retainer Management -->
+  <div class="slide bg-black" data-slide="25" style="padding: 60px 80px;">
+    <div class="subheading" style="color: var(--red);">Retainers</div>
+    <div class="headline" style="font-size: 2.8rem; margin-bottom: 28px;">HOE MANAGEN WE<br>RETAINERS?</div>
+
+    <div style="display:flex; gap:24px; max-width:920px;">
+      <div style="flex:1;">
+        <div style="font-family:var(--font-sub); font-size:0.7rem; text-transform:uppercase; letter-spacing:0.06em; color:var(--red); margin-bottom:10px; font-weight:700;">De situatie</div>
+        <div style="font-family:var(--font-body); font-size:0.95rem; line-height:1.8; color:rgba(255,255,255,0.7);">
+          Meroda is onze eerste retainer (€7.500/mnd). Belangrijk voor MRR-groei. Maar het bedrijf is chaotisch — wisselende briefings, late feedback, scope creep risico. Dit is de testcase voor hoe we retainers structureren.
+        </div>
+        <div style="margin-top:16px; font-family:var(--font-body); font-size:0.95rem; line-height:1.8; color:rgba(255,255,255,0.7);">
+          Als we retainers willen schalen (Fabricant, Socialytix, meer), moeten we nu een werkwijze neerzetten die werkt. Niet reactief meebuigen, maar een systeem dat voor ons werkt.
+        </div>
+      </div>
+
+      <div style="flex:1;">
+        <div style="font-family:var(--font-sub); font-size:0.7rem; text-transform:uppercase; letter-spacing:0.06em; color:var(--red); margin-bottom:10px; font-weight:700;">Te bespreken</div>
+        <div style="font-family:var(--font-body); font-size:0.95rem; line-height:2.0; color:rgba(255,255,255,0.55);">
+          Hoe bewaken we scope bij retainers?<br>
+          Vaste uren per maand vs flexibel?<br>
+          Wat doen we als een klant structureel chaotisch is?<br>
+          Wanneer zeggen we nee?<br>
+          Template/proces voor retainer-onboarding?
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SLIDE: Nieuw Kantoor -->
+  <div class="slide bg-white" data-slide="26" style="padding: 60px 80px;">
+    <div class="subheading" style="color: var(--red);">Per september 2026</div>
+    <div class="headline" style="font-size: 2.8rem; color: var(--black); margin-bottom: 28px;">NIEUW KANTOOR.</div>
+
+    <div style="display:flex; gap:24px; max-width:920px;">
+      <div style="flex:1; padding:24px; background:var(--black); color:white; border-radius:10px;">
+        <div style="font-family:var(--font-headline); font-weight:700; font-size:2.4rem; color:var(--red);">€3.000–3.500</div>
+        <div style="font-family:var(--font-body); font-size:0.85rem; opacity:0.5; margin-top:4px;">Budget per maand</div>
+        <div style="margin-top:20px; font-family:var(--font-body); font-size:0.9rem; line-height:1.7; opacity:0.7;">
+          Huidige huur: €2.600–2.708/mnd.<br>
+          Stijging: +€300–900/mnd op de vaste kosten.<br>
+          Impact op break-even: circa +€400–900.
+        </div>
+      </div>
+
+      <div style="flex:1;">
+        <div style="font-family:var(--font-sub); font-size:0.7rem; text-transform:uppercase; letter-spacing:0.06em; color:var(--red); margin-bottom:10px; font-weight:700;">Te bespreken</div>
+        <div style="font-family:var(--font-body); font-size:0.95rem; line-height:2.0; color:rgba(10,10,10,0.55);">
+          Wat hebben we nodig? (ruimte, uitstraling, locatie)<br>
+          Wanneer starten we met zoeken?<br>
+          Past het in de cashflow per september?<br>
+          Huur of flexibel contract?<br>
+          Kantoor als brand-statement — hoe belangrijk is dat?
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SLIDE: Overige Punten -->
+  <div class="slide bg-black" data-slide="27" style="padding: 60px 80px;">
+    <div class="subheading" style="color: var(--red);">Op tafel</div>
+    <div class="headline" style="font-size: 2.8rem; margin-bottom: 32px;">TE BESPREKEN.</div>
+
+    <div style="display:flex; flex-direction:column; gap:20px; max-width:860px;">
+
+      <!-- Marges vs klantvriendelijk -->
+      <div style="display:flex; gap:16px; align-items:flex-start;">
+        <div style="width:36px; height:36px; background:var(--red); border-radius:8px; display:flex; align-items:center; justify-content:center; flex-shrink:0;">
+          <span style="font-family:var(--font-headline); font-weight:700; font-size:1rem; color:white;">1</span>
+        </div>
+        <div style="flex:1;">
+          <div style="font-family:var(--font-headline); font-weight:700; font-size:1.15rem; color:white; margin-bottom:4px;">Marges bewaken vs klantvriendelijk zijn</div>
+          <div style="font-family:var(--font-body); font-size:0.88rem; opacity:0.5; line-height:1.6;">Wanneer zijn we te flexibel? Hoe houden we marge op projecten zonder de relatie te beschadigen? Wat zijn onze grenzen?</div>
+        </div>
+      </div>
+
+      <!-- Lectures & workshops -->
+      <div style="display:flex; gap:16px; align-items:flex-start;">
+        <div style="width:36px; height:36px; background:var(--red); border-radius:8px; display:flex; align-items:center; justify-content:center; flex-shrink:0;">
+          <span style="font-family:var(--font-headline); font-weight:700; font-size:1rem; color:white;">2</span>
+        </div>
+        <div style="flex:1;">
+          <div style="font-family:var(--font-headline); font-weight:700; font-size:1.15rem; color:white; margin-bottom:4px;">Lectures &amp; workshops gaan doen?</div>
+          <div style="font-family:var(--font-body); font-size:0.88rem; opacity:0.5; line-height:1.6;">Past dit bij de positionering? Is het een revenue stream of een marketing channel? Hoeveel tijd kost het en wie doet het?</div>
+        </div>
+      </div>
+
+      <!-- Heineken contact -->
+      <div style="display:flex; gap:16px; align-items:flex-start;">
+        <div style="width:36px; height:36px; background:var(--red); border-radius:8px; display:flex; align-items:center; justify-content:center; flex-shrink:0;">
+          <span style="font-family:var(--font-headline); font-weight:700; font-size:1rem; color:white;">3</span>
+        </div>
+        <div style="flex:1;">
+          <div style="font-family:var(--font-headline); font-weight:700; font-size:1.15rem; color:white; margin-bottom:4px;">Heineken — Pien &amp; Luuk vertrekken</div>
+          <div style="font-family:var(--font-body); font-size:0.88rem; opacity:0.5; line-height:1.6;">Beide contactpersonen gaan weg. Hoe behouden we het contact bij Heineken? Wie pakken we aan? Proactief handelen voordat de deur dichtgaat.</div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- SLIDE: Besluiten & Actiepunten -->
+  <div class="slide bg-black" data-slide="28" style="padding: 60px 80px;">
+    <div class="subheading" style="color: var(--red);">Afsluiting</div>
+    <div class="headline" style="font-size: 2.8rem; margin-bottom: 28px;">BESLUITEN &amp;<br>ACTIEPUNTEN.</div>
+
+    <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px 28px; max-width:920px;">
+
+      <!-- Besluit items -->
+      <div style="display:flex; align-items:flex-start; gap:10px; padding:8px 0; border-bottom:1px solid rgba(255,255,255,0.06);">
+        <div style="width:18px; height:18px; border:2px solid var(--red); border-radius:3px; flex-shrink:0; margin-top:3px;"></div>
+        <div>
+          <div style="font-family:var(--font-headline); font-weight:700; font-size:0.95rem; color:white;">Tagline kiezen</div>
+          <div style="font-family:var(--font-body); font-size:0.78rem; opacity:0.35;">Creativity, expanded of Expanded Creative?</div>
+        </div>
+      </div>
+
+      <div style="display:flex; align-items:flex-start; gap:10px; padding:8px 0; border-bottom:1px solid rgba(255,255,255,0.06);">
+        <div style="width:18px; height:18px; border:2px solid var(--red); border-radius:3px; flex-shrink:0; margin-top:3px;"></div>
+        <div>
+          <div style="font-family:var(--font-headline); font-weight:700; font-size:0.95rem; color:white;">Targets herzien of vasthouden?</div>
+          <div style="font-family:var(--font-body); font-size:0.78rem; opacity:0.35;">Business plan targets vs realistisch groeipad.</div>
+        </div>
+      </div>
+
+      <div style="display:flex; align-items:flex-start; gap:10px; padding:8px 0; border-bottom:1px solid rgba(255,255,255,0.06);">
+        <div style="width:18px; height:18px; border:2px solid var(--red); border-radius:3px; flex-shrink:0; margin-top:3px;"></div>
+        <div>
+          <div style="font-family:var(--font-headline); font-weight:700; font-size:0.95rem; color:white;">DGA salarissen</div>
+          <div style="font-family:var(--font-body); font-size:0.78rem; opacity:0.35;">€39K vs €56K. Bij welke MRR en bankstand verhogen?</div>
+        </div>
+      </div>
+
+      <div style="display:flex; align-items:flex-start; gap:10px; padding:8px 0; border-bottom:1px solid rgba(255,255,255,0.06);">
+        <div style="width:18px; height:18px; border:2px solid var(--red); border-radius:3px; flex-shrink:0; margin-top:3px;"></div>
+        <div>
+          <div style="font-family:var(--font-headline); font-weight:700; font-size:0.95rem; color:white;">Retainer-model</div>
+          <div style="font-family:var(--font-body); font-size:0.78rem; opacity:0.35;">Scope bewaking, proces, grens bij chaos.</div>
+        </div>
+      </div>
+
+      <div style="display:flex; align-items:flex-start; gap:10px; padding:8px 0; border-bottom:1px solid rgba(255,255,255,0.06);">
+        <div style="width:18px; height:18px; border:2px solid var(--red); border-radius:3px; flex-shrink:0; margin-top:3px;"></div>
+        <div>
+          <div style="font-family:var(--font-headline); font-weight:700; font-size:0.95rem; color:white;">Visual identity</div>
+          <div style="font-family:var(--font-body); font-size:0.78rem; opacity:0.35;">Past de huidige stijl bij Expanded Creative?</div>
+        </div>
+      </div>
+
+      <div style="display:flex; align-items:flex-start; gap:10px; padding:8px 0; border-bottom:1px solid rgba(255,255,255,0.06);">
+        <div style="width:18px; height:18px; border:2px solid var(--red); border-radius:3px; flex-shrink:0; margin-top:3px;"></div>
+        <div>
+          <div style="font-family:var(--font-headline); font-weight:700; font-size:0.95rem; color:white;">Lectures &amp; workshops</div>
+          <div style="font-family:var(--font-body); font-size:0.78rem; opacity:0.35;">Ja of nee? Revenue of marketing?</div>
+        </div>
+      </div>
+
+      <div style="display:flex; align-items:flex-start; gap:10px; padding:8px 0; border-bottom:1px solid rgba(255,255,255,0.06);">
+        <div style="width:18px; height:18px; border:2px solid var(--red); border-radius:3px; flex-shrink:0; margin-top:3px;"></div>
+        <div>
+          <div style="font-family:var(--font-headline); font-weight:700; font-size:0.95rem; color:white;">Heineken contact behouden</div>
+          <div style="font-family:var(--font-body); font-size:0.78rem; opacity:0.35;">Wie benaderen we? Wanneer?</div>
+        </div>
+      </div>
+
+      <div style="display:flex; align-items:flex-start; gap:10px; padding:8px 0; border-bottom:1px solid rgba(255,255,255,0.06);">
+        <div style="width:18px; height:18px; border:2px solid var(--red); border-radius:3px; flex-shrink:0; margin-top:3px;"></div>
+        <div>
+          <div style="font-family:var(--font-headline); font-weight:700; font-size:0.95rem; color:white;">Kantoor zoektocht starten</div>
+          <div style="font-family:var(--font-body); font-size:0.78rem; opacity:0.35;">Budget €3.000–3.500. Wanneer beginnen?</div>
+        </div>
+      </div>
+
+    </div>
+
+    <div style="margin-top:24px; padding:14px 18px; border-left:3px solid var(--red); max-width:920px;">
+      <div style="font-family:var(--font-body); font-size:0.9rem; line-height:1.6; opacity:0.6;">
+        Elk punt: besluit nemen, eigenaar toewijzen, deadline afspreken.
+      </div>
+    </div>
+  </div>
+
+  <!-- SLIDE: Next Steps -->
+  <div class="slide bg-white" data-slide="29" style="padding: 60px 80px;">
+    <div class="subheading" style="color: var(--red);">Na vandaag</div>
+    <div class="headline" style="font-size: 3rem; margin-bottom: 32px;">NEXT STEPS.</div>
+
+    <div style="display:grid; grid-template-columns:1fr 1fr 1fr; gap:24px; max-width:960px;">
+
+      <!-- Week 1 -->
+      <div style="border-top:3px solid var(--red); padding-top:16px;">
+        <div style="font-family:var(--font-headline); font-weight:700; font-size:1rem; margin-bottom:12px;">WEEK 1</div>
+        <div style="font-family:var(--font-body); font-size:0.82rem; opacity:0.5; margin-bottom:10px;">17 – 20 april</div>
+        <div style="display:flex; flex-direction:column; gap:8px;">
+          <div style="font-family:var(--font-body); font-size:0.85rem; line-height:1.5;">
+            <span style="color:var(--red); font-weight:700;">→</span> Brand story finaliseren
+          </div>
+          <div style="font-family:var(--font-body); font-size:0.85rem; line-height:1.5;">
+            <span style="color:var(--red); font-weight:700;">→</span> Tagline besluit nemen
+          </div>
+          <div style="font-family:var(--font-body); font-size:0.85rem; line-height:1.5;">
+            <span style="color:var(--red); font-weight:700;">→</span> Website copy schrijven
+          </div>
+          <div style="font-family:var(--font-body); font-size:0.85rem; line-height:1.5;">
+            <span style="color:var(--red); font-weight:700;">→</span> Warme leads opvolgen
+          </div>
+        </div>
+      </div>
+
+      <!-- Week 2 -->
+      <div style="border-top:3px solid var(--red); padding-top:16px;">
+        <div style="font-family:var(--font-headline); font-weight:700; font-size:1rem; margin-bottom:12px;">WEEK 2</div>
+        <div style="font-family:var(--font-body); font-size:0.82rem; opacity:0.5; margin-bottom:10px;">20 – 26 april</div>
+        <div style="display:flex; flex-direction:column; gap:8px;">
+          <div style="font-family:var(--font-body); font-size:0.85rem; line-height:1.5;">
+            <span style="color:var(--red); font-weight:700;">→</span> Website & visual identity fix live
+          </div>
+          <div style="font-family:var(--font-body); font-size:0.85rem; line-height:1.5;">
+            <span style="color:var(--red); font-weight:700;">→</span> Marketing plan uitwerken
+          </div>
+          <div style="font-family:var(--font-body); font-size:0.85rem; line-height:1.5;">
+            <span style="color:var(--red); font-weight:700;">→</span> Kantoor shortlist maken
+          </div>
+        </div>
+      </div>
+
+      <!-- Week 3-4 -->
+      <div style="border-top:3px solid var(--red); padding-top:16px;">
+        <div style="font-family:var(--font-headline); font-weight:700; font-size:1rem; margin-bottom:12px;">WEEK 3–4</div>
+        <div style="font-family:var(--font-body); font-size:0.82rem; opacity:0.5; margin-bottom:10px;">27 april – 10 mei</div>
+        <div style="display:flex; flex-direction:column; gap:8px;">
+          <div style="font-family:var(--font-body); font-size:0.85rem; line-height:1.5;">
+            <span style="color:var(--red); font-weight:700;">→</span> Start posten LinkedIn & Instagram
+          </div>
+          <div style="font-family:var(--font-body); font-size:0.85rem; line-height:1.5;">
+            <span style="color:var(--red); font-weight:700;">→</span> Sales plan & outbound starten
+          </div>
+          <div style="font-family:var(--font-body); font-size:0.85rem; line-height:1.5;">
+            <span style="color:var(--red); font-weight:700;">→</span> Cases documenteren
+          </div>
+          <div style="font-family:var(--font-body); font-size:0.85rem; line-height:1.5;">
+            <span style="color:var(--red); font-weight:700;">→</span> Heineken contact leggen
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <div style="margin-top:28px; padding:14px 18px; background:rgba(232,35,14,0.06); border-radius:6px; max-width:960px;">
+      <div style="font-family:var(--font-body); font-size:0.88rem; line-height:1.6; opacity:0.6;">
+        Eigenaar per actie toewijzen. Wekelijkse check-in op maandag.
+      </div>
+    </div>
+  </div>
+
+  <!-- SLIDE: Closing -->
+  <div class="slide bg-black" data-slide="30" style="padding: 80px 100px; justify-content: center; align-items: center; text-align: center;">
+    <div style="max-width: 700px;">
+      <div style="font-family:var(--font-body); font-size:0.95rem; letter-spacing:3px; color:var(--red); margin-bottom:24px;">HAI AGENCY</div>
+      <div style="font-family:var(--font-headline); font-weight:700; font-size:3.8rem; color:white; line-height:1.1; margin-bottom:20px;">
+        Creativity just<br>entered a new era.
+      </div>
+      <div style="width:60px; height:3px; background:var(--red); margin:0 auto 24px;"></div>
+      <div style="font-family:var(--font-body); font-size:1.1rem; opacity:0.4; line-height:1.6;">
+        Let's build it.
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<!-- Navigation -->
+<div class="slide-counter" id="counter">01 / 14</div>
+<div class="confidential">CONFIDENTIAL</div>
+
+<script>
+  const slides = document.querySelectorAll('.slide');
+  let current = 0;
+
+  function goTo(n) {
+    if (n < 0 || n >= slides.length) return;
+    slides[current].classList.remove('active');
+    current = n;
+    slides[current].classList.add('active');
+    document.getElementById('counter').textContent =
+      String(current + 1).padStart(2, '0') + ' / ' + String(slides.length).padStart(2, '0');
+
+    // Adapt counter color based on slide bg
+    const bg = slides[current].classList.contains('bg-white') || slides[current].classList.contains('bg-gray');
+    document.getElementById('counter').style.mixBlendMode = 'difference';
+  }
+
+  document.addEventListener('keydown', e => {
+    if (e.key === 'ArrowRight' || e.key === 'ArrowDown' || e.key === ' ') { e.preventDefault(); goTo(current + 1); }
+    if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') { e.preventDefault(); goTo(current - 1); }
+    if (e.key === 'Home') goTo(0);
+    if (e.key === 'End') goTo(slides.length - 1);
+  });
+
+  document.addEventListener('click', e => {
+    if (e.clientX > window.innerWidth / 2) goTo(current + 1);
+    else goTo(current - 1);
+  });
+
+  // Touch support
+  let touchStartX = 0;
+  document.addEventListener('touchstart', e => { touchStartX = e.touches[0].clientX; });
+  document.addEventListener('touchend', e => {
+    const diff = e.changedTouches[0].clientX - touchStartX;
+    if (Math.abs(diff) > 50) {
+      if (diff < 0) goTo(current + 1);
+      else goTo(current - 1);
+    }
+  });
+</script>
+</body>
+</html>
