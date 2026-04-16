@@ -503,8 +503,8 @@
             <div style="font-family: var(--font-sub); font-weight: 700; font-size: 1.05rem; text-transform: uppercase;">Lunch</div>
           </td>
         </tr>
-        <tr>
-          <td style="width: 120px; opacity: 0.4; font-family: var(--font-sub); font-weight: 600; font-size: 0.9rem; vertical-align: top; padding-top: 16px;">13:30 – 15:00</td>
+        <tr style="background: rgba(232,35,14,0.05);">
+          <td style="width: 120px; color: var(--red); font-family: var(--font-sub); font-weight: 700; font-size: 0.9rem; vertical-align: top; padding-top: 16px;">13:30 – 15:00</td>
           <td style="vertical-align: top; padding-top: 16px;">
             <div style="font-family: var(--font-sub); font-weight: 700; font-size: 1.05rem; text-transform: uppercase;">02 — Groei & positionering</div>
             <div style="opacity: 0.5; font-size: 0.9rem; margin-top: 2px;">Groei-roadmap, brand story, positionering, tone of voice</div>
@@ -516,8 +516,8 @@
             <div style="font-family: var(--font-sub); font-weight: 700; font-size: 1.05rem; text-transform: uppercase;">Pauze</div>
           </td>
         </tr>
-        <tr>
-          <td style="width: 120px; opacity: 0.4; font-family: var(--font-sub); font-weight: 600; font-size: 0.9rem; vertical-align: top; padding-top: 16px;">15:15 – 16:30</td>
+        <tr style="background: rgba(232,35,14,0.05);">
+          <td style="width: 120px; color: var(--red); font-family: var(--font-sub); font-weight: 700; font-size: 0.9rem; vertical-align: top; padding-top: 16px;">15:15 – 16:30</td>
           <td style="vertical-align: top; padding-top: 16px;">
             <div style="font-family: var(--font-sub); font-weight: 700; font-size: 1.05rem; text-transform: uppercase;">03 — Operatie & besluiten</div>
             <div style="opacity: 0.5; font-size: 0.9rem; margin-top: 2px;">Retainers, kantoor, open punten, actielijst</div>
@@ -1075,50 +1075,56 @@
     <div class="subheading" style="color: var(--red);">Liquiditeit</div>
     <div class="headline" style="font-size: 3rem; margin-bottom: 8px;">KASPOSITIE</div>
     <div class="divider red-line"></div>
-    <div style="font-family:var(--font-body); font-size:0.85rem; opacity:0.4; margin-bottom: 20px;">Projectie op basis van bevestigde omzet, betaaltermijnen (14d &lt;€5K / 50% vooruit + 30d &gt;€5K) en vaste kosten op de 24e.</div>
+    <div style="font-family:var(--font-body); font-size:0.85rem; opacity:0.4; margin-bottom: 20px;">Op basis van werkelijk banksaldo, openstaande facturen (Exact) en transactiehistorie. Kosten op de 24e.</div>
 
-    <!-- SVG Chart -->
+    <!-- SVG Chart — Y: €0 = 175, per €10K = 72.5px. Range -€20K(320) to +€20K(30) -->
     <div style="position: relative; width: 100%; max-width: 900px; height: 340px;">
       <svg viewBox="0 0 900 340" style="width: 100%; height: 100%;" xmlns="http://www.w3.org/2000/svg">
         <!-- Grid lines -->
         <line x1="80" y1="30" x2="860" y2="30" stroke="rgba(255,255,255,0.05)" stroke-width="1"/>
-        <line x1="80" y1="90" x2="860" y2="90" stroke="rgba(255,255,255,0.05)" stroke-width="1"/>
-        <line x1="80" y1="150" x2="860" y2="150" stroke="rgba(255,255,255,0.05)" stroke-width="1"/>
-        <line x1="80" y1="210" x2="860" y2="210" stroke="rgba(255,255,255,0.05)" stroke-width="1"/>
+        <line x1="80" y1="103" x2="860" y2="103" stroke="rgba(255,255,255,0.05)" stroke-width="1"/>
         <!-- Zero line -->
-        <line x1="80" y1="270" x2="860" y2="270" stroke="var(--red)" stroke-width="1.5" stroke-dasharray="6,4" opacity="0.6"/>
-        <text x="68" y="274" fill="var(--red)" font-size="11" text-anchor="end" font-family="var(--font-sub)" opacity="0.6">€0</text>
+        <line x1="80" y1="175" x2="860" y2="175" stroke="var(--red)" stroke-width="1.5" stroke-dasharray="6,4" opacity="0.6"/>
+        <line x1="80" y1="248" x2="860" y2="248" stroke="rgba(255,255,255,0.05)" stroke-width="1"/>
+        <line x1="80" y1="320" x2="860" y2="320" stroke="rgba(255,255,255,0.05)" stroke-width="1"/>
 
         <!-- Y-axis labels -->
-        <text x="68" y="34" fill="rgba(255,255,255,0.35)" font-size="11" text-anchor="end" font-family="var(--font-sub)">€40K</text>
-        <text x="68" y="94" fill="rgba(255,255,255,0.35)" font-size="11" text-anchor="end" font-family="var(--font-sub)">€30K</text>
-        <text x="68" y="154" fill="rgba(255,255,255,0.35)" font-size="11" text-anchor="end" font-family="var(--font-sub)">€20K</text>
-        <text x="68" y="214" fill="rgba(255,255,255,0.35)" font-size="11" text-anchor="end" font-family="var(--font-sub)">€10K</text>
-        <text x="68" y="314" fill="rgba(255,255,255,0.35)" font-size="11" text-anchor="end" font-family="var(--font-sub)">-€10K</text>
+        <text x="68" y="34" fill="rgba(255,255,255,0.35)" font-size="11" text-anchor="end" font-family="var(--font-sub)">€20K</text>
+        <text x="68" y="107" fill="rgba(255,255,255,0.35)" font-size="11" text-anchor="end" font-family="var(--font-sub)">€10K</text>
+        <text x="68" y="179" fill="var(--red)" font-size="11" text-anchor="end" font-family="var(--font-sub)" opacity="0.6">€0</text>
+        <text x="68" y="252" fill="rgba(255,255,255,0.35)" font-size="11" text-anchor="end" font-family="var(--font-sub)">-€10K</text>
+        <text x="68" y="324" fill="rgba(255,255,255,0.35)" font-size="11" text-anchor="end" font-family="var(--font-sub)">-€20K</text>
 
         <!-- X-axis labels -->
-        <text x="120" y="335" fill="rgba(255,255,255,0.5)" font-size="12" text-anchor="middle" font-family="var(--font-sub)">Apr</text>
-        <text x="250" y="335" fill="rgba(255,255,255,0.5)" font-size="12" text-anchor="middle" font-family="var(--font-sub)">Mei</text>
-        <text x="380" y="335" fill="rgba(255,255,255,0.5)" font-size="12" text-anchor="middle" font-family="var(--font-sub)">Jun</text>
-        <text x="510" y="335" fill="rgba(255,255,255,0.5)" font-size="12" text-anchor="middle" font-family="var(--font-sub)">Jul</text>
-        <text x="640" y="335" fill="rgba(255,255,255,0.5)" font-size="12" text-anchor="middle" font-family="var(--font-sub)">Aug</text>
-        <text x="770" y="335" fill="rgba(255,255,255,0.5)" font-size="12" text-anchor="middle" font-family="var(--font-sub)">Sep</text>
+        <text x="100" y="335" fill="rgba(255,255,255,0.5)" font-size="10" text-anchor="middle" font-family="var(--font-sub)">15 apr</text>
+        <text x="160" y="335" fill="rgba(255,255,255,0.5)" font-size="10" text-anchor="middle" font-family="var(--font-sub)">24 apr</text>
+        <text x="210" y="335" fill="rgba(255,255,255,0.5)" font-size="10" text-anchor="middle" font-family="var(--font-sub)">30 apr</text>
+        <text x="340" y="335" fill="rgba(255,255,255,0.5)" font-size="12" text-anchor="middle" font-family="var(--font-sub)">Mei</text>
+        <text x="470" y="335" fill="rgba(255,255,255,0.5)" font-size="12" text-anchor="middle" font-family="var(--font-sub)">Jun</text>
+        <text x="600" y="335" fill="rgba(255,255,255,0.5)" font-size="12" text-anchor="middle" font-family="var(--font-sub)">Jul</text>
+        <text x="730" y="335" fill="rgba(255,255,255,0.5)" font-size="12" text-anchor="middle" font-family="var(--font-sub)">Aug</text>
+        <text x="840" y="335" fill="rgba(255,255,255,0.5)" font-size="12" text-anchor="middle" font-family="var(--font-sub)">Sep</text>
 
-        <!-- Data points (Y: €0 = 270, each €10K = 60px up, so €40K = 30, -€10K = 330) -->
-        <!-- Bevestigd: Apr -7.4K(314), end Apr +0.1K(269), May +25K(120), Jun +30K(90), Jul +24K(126), Aug +16K(174), Sep +4K(246) -->
+        <!-- Data: 15apr=-6.5K(222), 24apr=-14K(277), 30apr=-9.2K(242), mei=+11.3K(93), jun=+14.3K(71), jul=+10.9K(96), aug=+5.1K(138), sep=-5.5K(215) -->
 
-        <!-- Bevestigd line (solid green) -->
-        <polyline points="120,314 250,120 380,90 510,126 640,174 770,246"
+        <!-- Main line -->
+        <polyline points="100,222 160,277 210,242 340,93 470,71 600,96 730,138 840,215"
           fill="none" stroke="#1B8A4A" stroke-width="2.5" stroke-linejoin="round"/>
 
-        <!-- Pipeline line (dashed green) -->
-        <!-- Pipeline: same Apr/May, Jun +35K(60), Jul +32K(78), Aug +25K(120), Sep +16K(174) -->
-        <polyline points="120,314 250,120 380,60 510,78 640,120 770,174"
-          fill="none" stroke="#1B8A4A" stroke-width="2" stroke-dasharray="8,5" stroke-linejoin="round" opacity="0.5"/>
+        <!-- Red segment for negative zone (apr) -->
+        <polyline points="100,222 160,277 210,242"
+          fill="none" stroke="var(--red)" stroke-width="2.5" stroke-linejoin="round"/>
 
-        <!-- Area fill bevestigd -->
-        <polygon points="120,314 250,120 380,90 510,126 640,174 770,246 770,270 640,270 510,270 380,270 250,270 120,270"
-          fill="url(#greenGrad)" opacity="0.15"/>
+        <!-- Orange segment end (sep decline) -->
+        <polyline points="730,138 840,215"
+          fill="none" stroke="#D4940A" stroke-width="2.5" stroke-linejoin="round"/>
+
+        <!-- Area fill above zero -->
+        <polygon points="270,175 340,93 470,71 600,96 730,138 780,175"
+          fill="url(#greenGrad)" opacity="0.12"/>
+        <!-- Area fill below zero (april dip) -->
+        <polygon points="100,222 160,277 210,242 270,175 100,175"
+          fill="var(--red)" opacity="0.08"/>
         <defs>
           <linearGradient id="greenGrad" x1="0" y1="0" x2="0" y2="1">
             <stop offset="0%" stop-color="#1B8A4A"/>
@@ -1126,60 +1132,63 @@
           </linearGradient>
         </defs>
 
-        <!-- Data dots bevestigd -->
-        <circle cx="120" cy="314" r="5" fill="var(--red)"/>
-        <circle cx="250" cy="120" r="5" fill="#1B8A4A"/>
-        <circle cx="380" cy="90" r="5" fill="#1B8A4A"/>
-        <circle cx="510" cy="126" r="5" fill="#1B8A4A"/>
-        <circle cx="640" cy="174" r="5" fill="#D4940A"/>
-        <circle cx="770" cy="246" r="5" fill="#D4940A"/>
+        <!-- Data dots -->
+        <circle cx="100" cy="222" r="5" fill="var(--red)"/>
+        <circle cx="160" cy="277" r="6" fill="var(--red)" stroke="rgba(232,35,14,0.3)" stroke-width="8"/>
+        <circle cx="210" cy="242" r="4" fill="var(--red)"/>
+        <circle cx="340" cy="93" r="5" fill="#1B8A4A"/>
+        <circle cx="470" cy="71" r="5" fill="#1B8A4A"/>
+        <circle cx="600" cy="96" r="5" fill="#1B8A4A"/>
+        <circle cx="730" cy="138" r="5" fill="#D4940A"/>
+        <circle cx="840" cy="215" r="5" fill="#D4940A"/>
 
-        <!-- Value labels bevestigd -->
-        <text x="120" y="304" fill="var(--red)" font-size="12" text-anchor="middle" font-family="var(--font-headline)" font-weight="700">-€7,4K</text>
-        <text x="250" y="108" fill="#1B8A4A" font-size="12" text-anchor="middle" font-family="var(--font-headline)" font-weight="700">+€25K</text>
-        <text x="380" y="78" fill="#1B8A4A" font-size="12" text-anchor="middle" font-family="var(--font-headline)" font-weight="700">+€30K</text>
-        <text x="510" y="114" fill="#1B8A4A" font-size="12" text-anchor="middle" font-family="var(--font-headline)" font-weight="700">+€24K</text>
-        <text x="640" y="162" fill="#D4940A" font-size="12" text-anchor="middle" font-family="var(--font-headline)" font-weight="700">+€16K</text>
-        <text x="770" y="234" fill="#D4940A" font-size="12" text-anchor="middle" font-family="var(--font-headline)" font-weight="700">+€4K</text>
-
-        <!-- Pipeline labels (only where different) -->
-        <text x="380" y="48" fill="rgba(27,138,74,0.5)" font-size="11" text-anchor="middle" font-family="var(--font-headline)" font-weight="700">+€35K</text>
-        <text x="510" y="66" fill="rgba(27,138,74,0.5)" font-size="11" text-anchor="middle" font-family="var(--font-headline)" font-weight="700">+€32K</text>
-        <text x="640" y="108" fill="rgba(27,138,74,0.5)" font-size="11" text-anchor="middle" font-family="var(--font-headline)" font-weight="700">+€25K</text>
-        <text x="770" y="162" fill="rgba(27,138,74,0.5)" font-size="11" text-anchor="middle" font-family="var(--font-headline)" font-weight="700">+€16K</text>
+        <!-- Value labels -->
+        <text x="100" y="212" fill="var(--red)" font-size="11" text-anchor="middle" font-family="var(--font-headline)" font-weight="700">-€6,5K</text>
+        <text x="160" y="295" fill="var(--red)" font-size="13" text-anchor="middle" font-family="var(--font-headline)" font-weight="700">-€14K</text>
+        <text x="160" y="307" fill="var(--red)" font-size="9" text-anchor="middle" font-family="var(--font-body)" opacity="0.6">dip</text>
+        <text x="210" y="232" fill="var(--red)" font-size="11" text-anchor="middle" font-family="var(--font-headline)" font-weight="700">-€9K</text>
+        <text x="340" y="81" fill="#1B8A4A" font-size="12" text-anchor="middle" font-family="var(--font-headline)" font-weight="700">+€11K</text>
+        <text x="470" y="59" fill="#1B8A4A" font-size="12" text-anchor="middle" font-family="var(--font-headline)" font-weight="700">+€14K</text>
+        <text x="600" y="84" fill="#1B8A4A" font-size="12" text-anchor="middle" font-family="var(--font-headline)" font-weight="700">+€11K</text>
+        <text x="730" y="126" fill="#D4940A" font-size="12" text-anchor="middle" font-family="var(--font-headline)" font-weight="700">+€5K</text>
+        <text x="840" y="205" fill="#D4940A" font-size="12" text-anchor="middle" font-family="var(--font-headline)" font-weight="700">-€6K</text>
 
         <!-- NOW marker -->
-        <line x1="120" y1="30" x2="120" y2="320" stroke="rgba(255,255,255,0.1)" stroke-width="1" stroke-dasharray="3,3"/>
-        <text x="120" y="22" fill="rgba(255,255,255,0.3)" font-size="10" text-anchor="middle" font-family="var(--font-sub)">NU</text>
+        <line x1="100" y1="30" x2="100" y2="320" stroke="rgba(255,255,255,0.1)" stroke-width="1" stroke-dasharray="3,3"/>
+        <text x="100" y="22" fill="rgba(255,255,255,0.3)" font-size="10" text-anchor="middle" font-family="var(--font-sub)">NU</text>
+
+        <!-- DIP annotation -->
+        <text x="230" y="283" fill="var(--red)" font-size="10" font-family="var(--font-body)" opacity="0.5">kosten 24e</text>
       </svg>
     </div>
 
     <!-- Legend + key takeaway -->
     <div style="display: flex; gap: 24px; align-items: center; margin-top: 8px;">
-      <div style="display: flex; align-items: center; gap: 6px;"><div style="width: 20px; height: 3px; background: #1B8A4A; border-radius: 2px;"></div><span class="label" style="opacity:0.5;">Bevestigd</span></div>
-      <div style="display: flex; align-items: center; gap: 6px;"><div style="width: 20px; height: 3px; background: #1B8A4A; opacity:0.5; border-radius: 2px; border-top: 2px dashed #1B8A4A;"></div><span class="label" style="opacity:0.5;">Met pipeline</span></div>
+      <div style="display: flex; align-items: center; gap: 6px;"><div style="width: 20px; height: 3px; background: var(--red); border-radius: 2px;"></div><span class="label" style="opacity:0.5;">Negatief</span></div>
+      <div style="display: flex; align-items: center; gap: 6px;"><div style="width: 20px; height: 3px; background: #1B8A4A; border-radius: 2px;"></div><span class="label" style="opacity:0.5;">Positief</span></div>
+      <div style="display: flex; align-items: center; gap: 6px;"><div style="width: 20px; height: 3px; background: #D4940A; border-radius: 2px;"></div><span class="label" style="opacity:0.5;">Risico (zonder deals)</span></div>
       <div style="display: flex; align-items: center; gap: 6px;"><div style="width: 20px; height: 0; border-top: 2px dashed var(--red); opacity:0.6;"></div><span class="label" style="opacity:0.5;">Break-even</span></div>
     </div>
     <div style="display:flex; gap:30px; margin-top: 16px;">
       <div>
-        <div class="label" style="margin-bottom:4px; opacity:0.4;">Huidige stand</div>
-        <div style="font-family:var(--font-headline); font-weight:700; font-size:1.6rem; color:var(--red);">-€7.400</div>
+        <div class="label" style="margin-bottom:4px; opacity:0.4;">Bankstand nu</div>
+        <div style="font-family:var(--font-headline); font-weight:700; font-size:1.6rem; color:var(--red);">-€6.500</div>
         <div style="font-family:var(--font-body); font-size:0.75rem; opacity:0.35;">Kredietfaciliteit: €75K (Rabobank)</div>
       </div>
       <div>
-        <div class="label" style="margin-bottom:4px; opacity:0.4;">Openstaand</div>
-        <div style="font-family:var(--font-headline); font-weight:700; font-size:1.6rem; color:white;">€27.142</div>
-        <div style="font-family:var(--font-body); font-size:0.75rem; opacity:0.35;">Waarvan €9,8K achterstallig</div>
+        <div class="label" style="margin-bottom:4px; opacity:0.4;">Dip op 24 april</div>
+        <div style="font-family:var(--font-headline); font-weight:700; font-size:1.6rem; color:var(--red);">-€14K</div>
+        <div style="font-family:var(--font-body); font-size:0.75rem; opacity:0.35;">Na salarisronde, vóór factuurontvangsten</div>
       </div>
       <div>
-        <div class="label" style="margin-bottom:4px; opacity:0.4;">Piek (mei/jun)</div>
-        <div style="font-family:var(--font-headline); font-weight:700; font-size:1.6rem; color:#1B8A4A;">+€25-30K</div>
-        <div style="font-family:var(--font-body); font-size:0.75rem; opacity:0.35;">Trailing cash van sterke mei</div>
+        <div class="label" style="margin-bottom:4px; opacity:0.4;">Piek (juni)</div>
+        <div style="font-family:var(--font-headline); font-weight:700; font-size:1.6rem; color:#1B8A4A;">+€14K</div>
+        <div style="font-family:var(--font-body); font-size:0.75rem; opacity:0.35;">Trailing cash mei-omzet</div>
       </div>
       <div>
         <div class="label" style="margin-bottom:4px; opacity:0.4;">Zonder nieuwe deals</div>
-        <div style="font-family:var(--font-headline); font-weight:700; font-size:1.6rem; color:#D4940A;">Sep ≈ €0</div>
-        <div style="font-family:var(--font-body); font-size:0.75rem; opacity:0.35;">~5 maanden runway vanaf mei</div>
+        <div style="font-family:var(--font-headline); font-weight:700; font-size:1.6rem; color:#D4940A;">Sep ≈ -€6K</div>
+        <div style="font-family:var(--font-body); font-size:0.75rem; opacity:0.35;">~4 maanden runway vanaf mei</div>
       </div>
     </div>
   </div>
